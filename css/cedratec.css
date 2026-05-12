@@ -1,0 +1,1174 @@
+/* ============================================================
+   CEDRATEC B2B - Industrial Platform Custom Styles
+   Color Palette from Logo: Blue #1a7fd4, Navy #0d1b5e, Cyan #00bfff
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================================
+   CSS VARIABLES
+   ============================================================ */
+:root {
+  --primary: #1a7fd4;
+  --primary-dark: #0d5fa3;
+  --primary-light: #4fa3e3;
+  --navy: #0d1b5e;
+  --navy-light: #1a2f8f;
+  --cyan: #00bfff;
+  --steel: #8892a4;
+  --dark: #0a0f1e;
+  --dark-card: #111827;
+  --gray-100: #f8f9fc;
+  --gray-200: #e9ecef;
+  --gray-800: #2d3748;
+  --success: #28a745;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --white: #ffffff;
+  --gradient-primary: linear-gradient(135deg, #0d1b5e 0%, #1a7fd4 100%);
+  /* Dégradé plus léger pour laisser voir les photos du carrousel */
+  --gradient-hero: linear-gradient(135deg, rgba(13,27,94,0.52) 0%, rgba(26,127,212,0.42) 100%);
+  --shadow-sm: 0 2px 8px rgba(26,127,212,0.12);
+  --shadow-md: 0 6px 24px rgba(26,127,212,0.18);
+  --shadow-lg: 0 16px 48px rgba(26,127,212,0.22);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius: 10px;
+  --radius-lg: 18px;
+}
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'Roboto', sans-serif;
+  background-color: var(--gray-100);
+  color: var(--gray-800);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+a { transition: var(--transition); }
+
+/* NOM D'UTILISATEUR VISIBLE DANS LA NAVIGATION */
+#nav-user-name,
+span#nav-user-name,
+.cedratec-topbar button span,
+.cedratec-topbar .dropdown-toggle span {
+  color: #4fa3e3 !important;
+  font-weight: 600 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: inline !important;
+}
+
+/* Dropdown utilisateur */
+.cedratec-topbar .dropdown-menu {
+  background: white !important;
+  border: 1px solid var(--gray-200) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+.cedratec-topbar .dropdown-item {
+  color: #1a1a1a !important;
+  font-weight: 500 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.cedratec-topbar .dropdown-item:hover {
+  background: var(--gray-100) !important;
+  color: var(--primary) !important;
+}
+
+/* ============================================================
+   BOOTSTRAP OVERRIDES — PRIMARY COLOR
+   ============================================================ */
+.bg-primary, .btn-primary { background-color: var(--primary) !important; border-color: var(--primary) !important; }
+.btn-primary:hover { background-color: var(--primary-dark) !important; border-color: var(--primary-dark) !important; transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.text-primary { color: var(--primary) !important; }
+.border-primary { border-color: var(--primary) !important; }
+.btn-outline-primary { color: var(--primary) !important; border-color: var(--primary) !important; }
+.btn-outline-primary:hover { background-color: var(--primary) !important; color: white !important; }
+
+/* ============================================================
+   TOPBAR
+   ============================================================ */
+.cedratec-topbar {
+  background: var(--navy) !important;
+  border-bottom: 2px solid var(--primary);
+  color: #ffffff !important;
+}
+.cedratec-topbar a,
+.cedratec-topbar span,
+.cedratec-topbar small {
+  color: #ffffff !important;
+  font-size: 0.82rem;
+}
+.cedratec-topbar a:hover { color: var(--cyan) !important; text-decoration: none; }
+.cedratec-topbar .btn { font-size: 0.78rem; border-radius: 4px; padding: 3px 10px; }
+
+/* ============================================================
+   LOGO BAR
+   ============================================================ */
+.cedratec-logobar {
+  background: var(--white) !important;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.cedratec-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.cedratec-logo img {
+  height: 62px;
+  width: auto;
+  object-fit: contain;
+}
+.cedratec-logo-text {
+  display: flex;
+  flex-direction: column;
+}
+.cedratec-logo-text .logo-name {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.cedratec-logo-text .logo-name span { color: var(--primary); }
+.cedratec-logo-text .logo-tagline {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #001f3f; /* Bleu marine */
+}
+.cedratec-phone-box { text-align: right; }
+.cedratec-phone-box p { margin: 0; font-size: 0.78rem; color: var(--steel); }
+.cedratec-phone-box h5 { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+.cedratec-phone-box h5 i { color: var(--primary); margin-right: 6px; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.cedratec-navbar {
+  background: var(--gradient-primary) !important;
+  box-shadow: 0 4px 16px rgba(13,27,94,0.3);
+}
+.cedratec-navbar .navbar-nav .nav-link {
+  color: rgba(255,255,255,0.9) !important;
+  font-weight: 500;
+  font-size: 0.88rem;
+  padding: 20px 14px !important;
+  letter-spacing: 0.02em;
+  position: relative;
+  transition: var(--transition);
+}
+.cedratec-navbar .navbar-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%; right: 50%;
+  height: 3px;
+  background: var(--cyan);
+  transition: var(--transition);
+}
+.cedratec-navbar .navbar-nav .nav-link:hover,
+.cedratec-navbar .navbar-nav .nav-link.active {
+  color: var(--cyan) !important;
+}
+.cedratec-navbar .navbar-nav .nav-link:hover::after,
+.cedratec-navbar .navbar-nav .nav-link.active::after {
+  left: 10%; right: 10%;
+}
+.cedratec-navbar .btn-devis-nav {
+  background: var(--cyan);
+  color: var(--navy) !important;
+  border-radius: var(--radius);
+  font-weight: 700;
+  padding: 8px 18px !important;
+  margin: 12px 0;
+}
+.cedratec-navbar .btn-devis-nav:hover { background: white; transform: translateY(-1px); }
+.cedratec-navbar .btn-devis-nav::after { display: none !important; }
+
+/* Category dropdown sidebar */
+.cedratec-cat-btn {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+  height: 65px;
+  padding: 0 24px !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-radius: 0 !important;
+  transition: var(--transition);
+}
+.cedratec-cat-btn span,
+.cedratec-cat-btn i {
+  color: #ffffff !important;
+}
+.cedratec-cat-btn:hover { background: var(--primary-dark) !important; }
+.cedratec-cat-sidebar { box-shadow: var(--shadow-md); border-radius: 0 0 var(--radius) var(--radius); }
+.cedratec-cat-sidebar .nav-link {
+  padding: 10px 16px !important;
+  font-size: 0.88rem !important;
+  color: var(--gray-800) !important;
+  border-left: 3px solid transparent;
+  transition: var(--transition);
+  display: flex !important;
+  align-items: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.cedratec-cat-sidebar .nav-link:hover {
+  border-left-color: var(--primary);
+  color: var(--primary) !important;
+  background: var(--gray-100);
+  padding-left: 22px !important;
+}
+.cedratec-cat-sidebar .nav-link i { color: var(--primary); margin-right: 8px; width: 16px; }
+
+/* Forcer l'affichage des textes des catégories dans tous les contextes */
+.cedratec-cat-card h6,
+.cedratec-cat-card small,
+.cedratec-cat-sidebar .nav-link {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.cedratec-cat-sidebar .nav-link {
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Forcer spécifiquement l'affichage des textes dans la sidebar */
+#cat-sidebar-nav .nav-link {
+  display: flex !important;
+  align-items: center !important;
+  color: var(--gray-800) !important;
+  font-size: 0.88rem !important;
+  padding: 10px 16px !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#cat-sidebar-nav .nav-link i {
+  color: var(--primary) !important;
+  margin-right: 8px !important;
+  width: 16px !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   HERO CAROUSEL
+   ============================================================ */
+.cedratec-hero {
+  position: relative;
+}
+.cedratec-carousel-item {
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+}
+.cedratec-carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.72);
+  transition: transform 8s ease;
+}
+.cedratec-carousel-item.active img { transform: scale(1.05); }
+.cedratec-carousel-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-hero);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+}
+.cedratec-carousel-overlay .hero-badge {
+  display: inline-block;
+  background: rgba(0,191,255,0.2);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 4px 16px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.cedratec-carousel-overlay h1 {
+  color: white;
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.55), 0 0 40px rgba(13,27,94,0.35);
+}
+.cedratec-carousel-overlay h1 span { color: var(--cyan); }
+.cedratec-carousel-overlay p {
+  color: rgba(255,255,255,0.85);
+  max-width: 500px;
+  margin: 0 auto 24px;
+  font-size: 0.98rem;
+}
+.cedratec-carousel-overlay .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.btn-hero-primary {
+  background: var(--primary);
+  color: white;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.btn-hero-primary:hover {
+  background: transparent;
+  color: white;
+  border-color: white;
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.btn-hero-outline {
+  background: transparent;
+  color: var(--cyan);
+  border: 2px solid var(--cyan);
+  border-radius: var(--radius);
+  padding: 12px 28px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.btn-hero-outline:hover {
+  background: var(--cyan);
+  color: var(--navy);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* ============================================================
+   SECTION TITLES
+   ============================================================ */
+.cedratec-section-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.cedratec-section-title h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+  white-space: nowrap;
+}
+.cedratec-section-title .title-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), transparent);
+}
+.cedratec-section-title .title-badge {
+  background: var(--primary);
+  color: white;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   FEATURE BARS
+   ============================================================ */
+.cedratec-feature {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--primary);
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+.cedratec-feature:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-left-color: var(--cyan);
+}
+.cedratec-feature .feat-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gradient-primary);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.3rem;
+  margin-right: 16px;
+  flex-shrink: 0;
+}
+.cedratec-feature h6 {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+.cedratec-feature span { font-size: 0.78rem; color: #2d3748; }
+
+/* ============================================================
+   CATEGORY CARDS
+   ============================================================ */
+.cedratec-cat-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  transition: var(--transition);
+  border: 2px solid transparent;
+  margin-bottom: 16px;
+}
+.cedratec-cat-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  text-decoration: none;
+}
+.cedratec-cat-card .cat-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  margin-right: 14px;
+  transition: var(--transition);
+}
+.cedratec-cat-card:hover .cat-icon-wrap { transform: rotate(5deg) scale(1.1); }
+.cedratec-cat-card h6 { 
+  margin: 0 0 4px; 
+  font-weight: 600; 
+  color: var(--navy) !important; 
+  font-size: 0.9rem !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.cedratec-cat-card small { 
+  color: var(--steel) !important; 
+  font-size: 0.78rem !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   PRODUCT CARDS
+   ============================================================ */
+.cedratec-product-card {
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm) !important;
+  transition: var(--transition);
+  border: 1px solid var(--gray-200) !important;
+  background: white !important;
+}
+.cedratec-product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg) !important;
+  border-color: var(--primary) !important;
+}
+.cedratec-product-card .product-img { position: relative; }
+.cedratec-product-card .product-img img {
+  transition: transform 0.5s ease;
+}
+.cedratec-product-card:hover .product-img img { transform: scale(1.05); }
+.cedratec-product-card .product-action {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(13,27,94,0.85);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px;
+  transform: translateY(100%);
+  transition: var(--transition);
+}
+.cedratec-product-card:hover .product-action { transform: translateY(0); }
+.cedratec-product-card .product-action .btn-square {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+.cedratec-product-card .product-action .btn-square:hover { transform: scale(1.15); }
+.cat-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: var(--navy);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.product-title {
+  color: var(--navy) !important;
+  font-weight: 600;
+  font-size: 0.88rem;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.4;
+}
+.product-title:hover { color: var(--primary) !important; }
+.price-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--primary), var(--cyan));
+  color: white;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.product-card-actions { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.product-card-actions .btn { font-size: 0.78rem; border-radius: 6px; }
+
+/* ============================================================
+   DEVIS BANNER
+   ============================================================ */
+.cedratec-devis-banner {
+  background: var(--gradient-primary);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  margin: 40px 0;
+}
+.cedratec-devis-banner::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 250px; height: 250px;
+  border-radius: 50%;
+  background: rgba(0,191,255,0.12);
+}
+.cedratec-devis-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.cedratec-devis-banner h2 { color: white; font-weight: 800; font-size: 2rem; position: relative; z-index: 1; }
+.cedratec-devis-banner p { color: rgba(255,255,255,0.85); font-size: 1rem; position: relative; z-index: 1; }
+.cedratec-devis-banner .btn-devis-large {
+  background: var(--cyan);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 14px 36px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: var(--transition);
+  position: relative;
+  z-index: 1;
+}
+.cedratec-devis-banner .btn-devis-large:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  text-decoration: none;
+}
+
+/* ============================================================
+   STATS SECTION
+   ============================================================ */
+.cedratec-stats {
+  background: var(--navy);
+  padding: 40px 0;
+}
+.cedratec-stat-item { text-align: center; padding: 20px; }
+.cedratec-stat-item .stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 1;
+  display: block;
+}
+.cedratec-stat-item .stat-label { color: rgba(255,255,255,0.75); font-size: 0.88rem; margin-top: 6px; display: block; }
+.cedratec-stat-item .stat-icon { font-size: 2rem; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+
+/* ============================================================
+   SHOP SIDEBAR
+   ============================================================ */
+.cedratec-shop-sidebar {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 20px;
+}
+.cedratec-shop-sidebar .sidebar-section { margin-bottom: 24px; }
+.cedratec-shop-sidebar .sidebar-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary);
+  margin-bottom: 14px;
+}
+.cedratec-shop-sidebar .custom-control-label { font-size: 0.87rem; color: var(--gray-800); cursor: pointer; }
+.cedratec-shop-sidebar .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+.cat-filter-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--gray-800);
+  font-size: 0.87rem;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-bottom: 4px;
+  text-align: left;
+}
+.cat-filter-btn:hover, .cat-filter-btn.active {
+  background: var(--gray-100);
+  color: var(--primary);
+}
+.cat-filter-btn.active { font-weight: 600; border-left: 3px solid var(--primary); padding-left: 9px; }
+.cat-filter-btn i { width: 20px; color: var(--primary); margin-right: 8px; }
+
+/* ============================================================
+   PRODUCT DETAIL PAGE
+   ============================================================ */
+.cedratec-product-detail {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+.cedratec-product-detail .product-detail-img {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--gray-100);
+}
+.cedratec-product-detail .product-detail-img img {
+  width: 100%;
+  height: 380px;
+  object-fit: contain;
+  padding: 16px;
+}
+.product-detail-title { font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+.product-detail-cat { font-size: 0.82rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; }
+.product-detail-price { font-size: 1.4rem; font-weight: 700; color: var(--primary); margin: 12px 0; }
+.product-detail-desc { color: var(--gray-800); line-height: 1.7; }
+.caracteristiques-table { border-radius: var(--radius); overflow: hidden; }
+.caracteristiques-table .car-item {
+  display: flex;
+  padding: 10px 16px;
+  align-items: flex-start;
+}
+.caracteristiques-table .car-item:nth-child(odd) { background: var(--gray-100); }
+.caracteristiques-table .car-key { font-weight: 600; color: var(--navy); min-width: 180px; font-size: 0.88rem; }
+.caracteristiques-table .car-val { color: var(--gray-800); font-size: 0.88rem; }
+.btn-commander {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+.btn-commander:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); color: white; text-decoration: none; }
+.btn-devis-full {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: 12px 32px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  display: block;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-devis-full:hover { background: var(--primary); color: white; transform: translateY(-2px); text-decoration: none; }
+
+/* ============================================================
+   AUTH PAGES
+   ============================================================ */
+.cedratec-auth-page {
+  background: var(--gradient-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cedratec-auth-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+}
+.cedratec-auth-card .auth-logo { text-align: center; margin-bottom: 28px; }
+.cedratec-auth-card .auth-logo img { height: 70px; }
+.cedratec-auth-card .auth-logo h2 { font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-top: 10px; }
+.cedratec-auth-tabs .nav-link {
+  color: var(--steel);
+  font-weight: 600;
+  border-radius: var(--radius) var(--radius) 0 0 !important;
+  padding: 10px 24px;
+}
+.cedratec-auth-tabs .nav-link.active { color: var(--primary) !important; border-bottom-color: transparent !important; }
+.cedratec-input {
+  border: 2px solid var(--gray-200) !important;
+  border-radius: var(--radius) !important;
+  padding: 12px 16px !important;
+  transition: var(--transition) !important;
+}
+.cedratec-input:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(26,127,212,0.12) !important; }
+
+/* ============================================================
+   ADMIN PANEL
+   ============================================================ */
+.cedratec-admin {
+  display: flex;
+  min-height: calc(100vh - 140px);
+}
+.cedratec-admin-sidebar {
+  width: 260px;
+  background: var(--navy);
+  flex-shrink: 0;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.cedratec-admin-sidebar .admin-sidebar-logo {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 16px;
+  text-align: center;
+}
+.cedratec-admin-sidebar .admin-sidebar-logo span { color: white; font-weight: 800; font-size: 1.1rem; }
+.cedratec-admin-sidebar .admin-sidebar-logo span em { color: var(--cyan); font-style: normal; }
+.cedratec-admin-sidebar .admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+.cedratec-admin-sidebar .admin-nav-link:hover,
+.cedratec-admin-sidebar .admin-nav-link.active {
+  color: white;
+  background: rgba(255,255,255,0.08);
+  border-left-color: var(--cyan);
+  text-decoration: none;
+}
+.cedratec-admin-sidebar .admin-nav-link i { width: 20px; color: var(--cyan); }
+.cedratec-admin-content { flex: 1; padding: 28px; background: var(--gray-100); overflow-y: auto; }
+.admin-stat-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+  border-left: 5px solid var(--primary);
+  transition: var(--transition);
+  margin-bottom: 16px;
+}
+.admin-stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.admin-stat-card .stat-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.admin-stat-card .stat-val { font-size: 2rem; font-weight: 800; color: var(--navy); line-height: 1; }
+.admin-stat-card .stat-lbl { font-size: 0.82rem; color: var(--steel); margin-top: 4px; }
+.admin-section { background: white; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); display: none; }
+.admin-section.active { display: block; }
+.admin-table { width: 100%; }
+.admin-table th { background: var(--navy); color: white; font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 10px 14px; }
+.admin-table td { padding: 10px 14px; font-size: 0.88rem; border-bottom: 1px solid var(--gray-200); vertical-align: middle; }
+.admin-table tr:hover td { background: var(--gray-100); }
+
+/* ============================================================
+   DEVIS & ORDERS PAGE
+   ============================================================ */
+.cedratec-page-header {
+  background: var(--gradient-primary);
+  padding: 48px 0;
+  margin-bottom: 32px;
+}
+.cedratec-page-header h1 { color: white; font-weight: 800; }
+.cedratec-page-header .breadcrumb { background: transparent; padding: 0; margin: 0; }
+.cedratec-page-header .breadcrumb-item a, .cedratec-page-header .breadcrumb-item { color: rgba(255,255,255,0.75) !important; }
+.cedratec-page-header .breadcrumb-item.active { color: var(--cyan) !important; }
+.cedratec-page-header .breadcrumb-item + .breadcrumb-item::before { color: rgba(255,255,255,0.4); }
+.devis-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border-left: 5px solid var(--primary);
+  margin-bottom: 16px;
+  transition: var(--transition);
+}
+.devis-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.devis-card .devis-id { font-size: 0.8rem; color: var(--steel); font-weight: 500; }
+.devis-card .devis-produit { font-weight: 600; color: var(--navy); font-size: 1rem; }
+.devis-card .devis-date { font-size: 0.82rem; color: var(--steel); }
+.devis-form-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-md);
+}
+.devis-form-card .form-label { font-weight: 600; color: var(--navy); font-size: 0.88rem; }
+.devis-produit-preview {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--gray-100);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 24px;
+  border: 2px solid var(--gray-200);
+}
+.devis-produit-preview img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+  padding: 4px;
+}
+.devis-produit-preview .prod-name { font-weight: 600; color: var(--navy); }
+.devis-produit-preview .prod-prix { color: var(--primary); font-weight: 500; font-size: 0.88rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.cedratec-footer {
+  background: var(--navy) !important;
+  color: rgba(255,255,255,0.75);
+  padding-top: 56px;
+}
+.cedratec-footer h5 {
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 10px;
+}
+.cedratec-footer h5::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 32px; height: 2px;
+  background: var(--primary);
+}
+.cedratec-footer a { color: rgba(255,255,255,0.65) !important; text-decoration: none; font-size: 0.88rem; transition: var(--transition); display: block; margin-bottom: 6px; }
+.cedratec-footer a:hover { color: var(--cyan) !important; padding-left: 4px; }
+.cedratec-footer .contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 0.88rem; }
+.cedratec-footer .contact-item i { color: var(--primary); margin-top: 2px; flex-shrink: 0; }
+.cedratec-footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 18px 0;
+  margin-top: 40px;
+}
+.cedratec-footer-bottom p { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin: 0; }
+.cedratec-footer-bottom a { color: var(--primary); display: inline; margin: 0; }
+.social-btn {
+  width: 38px; height: 38px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: var(--transition);
+  margin-right: 6px;
+  margin-bottom: 0;
+  padding: 0;
+}
+.social-btn:hover { background: var(--primary); color: white; transform: translateY(-2px); padding: 0; }
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+   ============================================================ */
+#toast-container {
+  position: fixed;
+  top: 90px; right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cedratec-toast {
+  background: var(--navy);
+  color: white;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transform: translateX(120%);
+  transition: transform 0.3s ease;
+  max-width: 300px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-left: 4px solid var(--primary);
+}
+.cedratec-toast.show { transform: translateX(0); }
+.cedratec-toast.toast-success { border-left-color: var(--success); }
+.cedratec-toast.toast-success i { color: var(--success); }
+.cedratec-toast.toast-error { border-left-color: var(--danger); }
+.cedratec-toast.toast-error i { color: var(--danger); }
+
+/* ============================================================
+   BACK TO TOP
+   ============================================================ */
+.back-to-top {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  border-radius: 12px !important;
+  width: 44px; height: 44px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+.back-to-top:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+/* ============================================================
+   BREADCRUMB
+   ============================================================ */
+.cedratec-breadcrumb {
+  background: white;
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.cedratec-breadcrumb .breadcrumb { margin: 0; background: transparent; padding: 0; }
+.cedratec-breadcrumb .breadcrumb-item a { color: var(--primary); font-size: 0.88rem; }
+.cedratec-breadcrumb .breadcrumb-item.active { font-size: 0.88rem; }
+
+/* ============================================================
+   BADGE OVERRIDES
+   ============================================================ */
+.badge-primary { background: var(--primary) !important; }
+.badge-warning { background: var(--warning) !important; color: var(--dark) !important; }
+.badge-success { background: var(--success) !important; }
+.badge-danger { background: var(--danger) !important; }
+.badge-info { background: var(--cyan) !important; color: var(--navy) !important; }
+
+/* ============================================================
+   AVAILABILITY BADGE
+   ============================================================ */
+.dispo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.dispo-badge.dispo { background: rgba(40,167,69,0.12); color: var(--success); }
+.dispo-badge.indispo { background: rgba(220,53,69,0.12); color: var(--danger); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 991px) {
+  .cedratec-admin { flex-direction: column; }
+  .cedratec-admin-sidebar { width: 100%; position: relative; height: auto; }
+  .cedratec-carousel-overlay h1 { font-size: 1.8rem; }
+  .cedratec-devis-banner { padding: 28px; }
+  .cedratec-devis-banner h2 { font-size: 1.5rem; }
+  
+  /* Catégories tablette - assurer la visibilité des textes */
+  .cedratec-cat-card {
+    padding: 14px;
+  }
+  .cedratec-cat-card h6 {
+    font-size: 0.9rem !important;
+    font-weight: 600 !important;
+    color: var(--navy) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 0 4px 0 !important;
+    line-height: 1.3 !important;
+  }
+  .cedratec-cat-card small {
+    font-size: 0.78rem !important;
+    color: var(--steel) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+@media (max-width: 576px) {
+  .cedratec-logo-text .logo-name { font-size: 1.15rem; }
+  .cedratec-carousel-overlay h1 { font-size: 1.4rem; }
+  .hero-actions { flex-direction: column; }
+  
+  /* Catégories mobile - rendre les textes visibles */
+  .cedratec-cat-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 12px;
+  }
+  .cedratec-cat-card .cat-icon-wrap {
+    margin-right: 0;
+    margin-bottom: 8px;
+    width: 48px;
+    height: 48px;
+    font-size: 1.2rem;
+  }
+  .cedratec-cat-card h6 {
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    color: var(--navy) !important;
+    margin: 4px 0 !important;
+    line-height: 1.2 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .cedratec-cat-card small {
+    font-size: 0.75rem !important;
+    color: var(--steel) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ============================================================
+   SEARCH BAR
+   ============================================================ */
+.cedratec-search-form .input-group {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.cedratec-search-form input {
+  border-color: var(--gray-200) !important;
+  font-size: 0.9rem;
+  padding: 12px 16px !important;
+}
+.cedratec-search-form input:focus { border-color: var(--primary) !important; box-shadow: none !important; }
+.cedratec-search-form .btn-search {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0 20px;
+}
+.cedratec-search-form .btn-search:hover { background: var(--primary-dark); }
+
+/* ============================================================
+   PAGINATION
+   ============================================================ */
+.page-link {
+  color: var(--primary) !important;
+  border-color: var(--gray-200) !important;
+  border-radius: 6px !important;
+  margin: 0 2px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+.page-link:hover { background: var(--primary) !important; color: white !important; }
+.page-item.active .page-link { background: var(--primary) !important; border-color: var(--primary) !important; color: white !important; }
+
+/* ============================================================
+   MODAL OVERRIDES
+   ============================================================ */
+.modal-header { background: var(--gradient-primary); }
+.modal-title { color: white !important; font-weight: 700; }
+.modal-header .close { color: white !important; opacity: 0.8; }

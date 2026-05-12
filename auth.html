@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Connexion / Inscription — CEDRATEC B2B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="css/style.min.css" rel="stylesheet">
+  <link href="css/cedratec.css" rel="stylesheet">
+  <style>
+    body { background: var(--gradient-primary); min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 16px; }
+    .auth-error { background: rgba(220,53,69,0.12); border: 1px solid rgba(220,53,69,0.3); color: var(--danger); padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; display: none; margin-bottom: 16px; }
+    .auth-success { background: rgba(40,167,69,0.12); border: 1px solid rgba(40,167,69,0.3); color: var(--success); padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; display: none; margin-bottom: 16px; }
+    .pass-reveal { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--steel); cursor: pointer; }
+    .role-badge { border: 2px solid var(--gray-200); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s; text-align: center; }
+    .role-badge:hover { border-color: var(--primary); background: rgba(26,127,212,0.04); }
+    .role-badge.selected { border-color: var(--primary); background: rgba(26,127,212,0.08); }
+    .role-badge i { font-size: 1.4rem; color: var(--primary); display: block; margin-bottom: 6px; }
+    .role-badge span { font-size: 0.82rem; font-weight: 600; color: var(--navy); }
+  </style>
+  <link href="css/chat-widget.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Mini header -->
+<div style="background:rgba(0,0,0,0.2);padding:10px 24px;display:flex;align-items:center;justify-content:space-between">
+  <a href="index.html" class="cedratec-logo" style="gap:8px">
+    <img src="img/cedratec-logo.png" alt="CEDRATEC" onerror="this.style.display='none'" style="height:38px">
+    <span style="font-size:1.1rem;font-weight:800;color:white">CEDRA<span style="color:#00bfff">TEC</span> <span style="font-size:0.7rem;font-weight:400;opacity:0.7">B2B</span></span>
+  </a>
+  <a href="index.html" style="color:rgba(255,255,255,0.75);font-size:0.85rem;text-decoration:none">
+    <i class="fas fa-arrow-left mr-1"></i>Retour au site
+  </a>
+</div>
+
+<div class="auth-wrapper">
+  <div style="width:100%;max-width:500px">
+
+    <div class="cedratec-auth-card">
+      <!-- Logo -->
+      <div class="auth-logo">
+        <img src="img/cedratec-logo.png" alt="CEDRATEC" onerror="this.style.display='none'" style="height:70px">
+        <h2>Espace Client B2B</h2>
+        <p style="font-size:0.85rem;color:var(--steel);margin:0">Accédez à votre compte CEDRATEC</p>
+      </div>
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs cedratec-auth-tabs mb-4" id="authTabs">
+        <li class="nav-item">
+          <a class="nav-link active" id="tab-login-btn" href="#" onclick="switchTab('login');return false;">
+            <i class="fas fa-sign-in-alt mr-1"></i>Connexion
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" id="tab-register-btn" href="#" onclick="switchTab('register');return false;">
+            <i class="fas fa-user-plus mr-1"></i>Inscription
+          </a>
+        </li>
+      </ul>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form-wrap">
+        <div class="auth-error" id="login-error"></div>
+        <div class="auth-success" id="login-success"></div>
+
+        <div class="mb-3">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Email</label>
+          <input type="email" class="form-control cedratec-input" id="login-email" placeholder="votre@email.ma" autocomplete="email">
+        </div>
+        <div class="mb-3" style="position:relative">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Mot de passe</label>
+          <input type="password" class="form-control cedratec-input" id="login-password" placeholder="••••••••" autocomplete="current-password">
+          <button type="button" class="pass-reveal" onclick="togglePass('login-password',this)"><i class="fas fa-eye"></i></button>
+        </div>
+
+        <button class="btn btn-primary btn-block mt-2" id="btn-login" onclick="doLogin()" style="padding:13px;border-radius:10px;font-weight:700;font-size:0.95rem">
+          <i class="fas fa-sign-in-alt mr-2"></i>Se Connecter
+        </button>
+
+        <!-- Demo credentials -->
+        <div class="mt-4 p-3 rounded" style="background:var(--gray-100);border:1px solid var(--gray-200)">
+          <p style="font-size:0.78rem;font-weight:700;color:var(--navy);margin-bottom:8px"><i class="fas fa-info-circle mr-1" style="color:var(--primary)"></i>Comptes de démonstration</p>
+          <div style="font-size:0.78rem;color:var(--steel)">
+            <div class="mb-1"><strong>Admin :</strong> admin@cedratec.ma / admin123</div>
+            <div><strong>Client :</strong> Inscrivez-vous ci-dessus</div>
+          </div>
+          <button class="btn btn-sm mt-2 w-100" style="background:rgba(255,193,7,0.15);color:#856404;border:1px solid rgba(255,193,7,0.4);border-radius:6px;font-size:0.78rem" onclick="fillAdmin()">
+            <i class="fas fa-user-shield mr-1"></i>Utiliser le compte Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="register-form-wrap" style="display:none">
+        <div class="auth-error" id="register-error"></div>
+        <div class="auth-success" id="register-success"></div>
+
+        <div class="mb-3">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Nom complet *</label>
+          <input type="text" class="form-control cedratec-input" id="reg-nom" placeholder="Mohammed Alaoui">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Email *</label>
+          <input type="email" class="form-control cedratec-input" id="reg-email" placeholder="votre@email.ma">
+        </div>
+        <div class="mb-3">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Société</label>
+          <input type="text" class="form-control cedratec-input" id="reg-societe" placeholder="Votre entreprise (optionnel)">
+        </div>
+        <div class="mb-3" style="position:relative">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Mot de passe *</label>
+          <input type="password" class="form-control cedratec-input" id="reg-password" placeholder="Minimum 6 caractères">
+          <button type="button" class="pass-reveal" onclick="togglePass('reg-password',this)"><i class="fas fa-eye"></i></button>
+        </div>
+        <div class="mb-3" style="position:relative">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Confirmer le mot de passe *</label>
+          <input type="password" class="form-control cedratec-input" id="reg-confirm" placeholder="Répétez le mot de passe">
+          <button type="button" class="pass-reveal" onclick="togglePass('reg-confirm',this)"><i class="fas fa-eye"></i></button>
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label" style="font-weight:600;color:var(--navy);font-size:0.88rem">Type de compte</label>
+          <div class="row" style="gap:0">
+            <div class="col-12">
+              <div class="role-badge selected" id="role-client" onclick="selectRole('client')">
+                <i class="fas fa-user"></i>
+                <span>Client</span>
+                <small style="display:block;color:var(--steel);font-size:0.72rem;margin-top:4px">Commandes & Devis</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input" id="reg-terms">
+            <label class="custom-control-label" for="reg-terms" style="font-size:0.84rem">
+              J'accepte les <a href="#" style="color:var(--primary)">conditions d'utilisation</a>
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-register" onclick="doRegister()" style="padding:13px;border-radius:10px;font-weight:700;font-size:0.95rem">
+          <i class="fas fa-user-plus mr-2"></i>Créer mon Compte
+        </button>
+      </div>
+    </div>
+
+    <p class="text-center mt-3" style="color:rgba(255,255,255,0.7);font-size:0.82rem">
+      <a href="index.html" style="color:rgba(255,255,255,0.85);text-decoration:none"><i class="fas fa-home mr-1"></i>Retour à l'accueil</a>
+      &nbsp;·&nbsp;
+      <a href="devis.html" style="color:rgba(255,255,255,0.85);text-decoration:none"><i class="fas fa-file-invoice mr-1"></i>Devis sans compte</a>
+    </p>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cedratec.js"></script>
+<script>
+let selectedRole = 'client';
+
+// Redirect if already logged in
+const existingUser = Auth.getUser();
+if (existingUser) {
+  window.location.href = existingUser.role === 'admin' ? 'admin.html' : 'index.html';
+}
+
+function switchTab(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('login-form-wrap').style.display = isLogin ? 'block' : 'none';
+  document.getElementById('register-form-wrap').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('tab-login-btn').className = `nav-link ${isLogin ? 'active' : ''}`;
+  document.getElementById('tab-register-btn').className = `nav-link ${!isLogin ? 'active' : ''}`;
+}
+
+function togglePass(id, btn) {
+  const field = document.getElementById(id);
+  const isPass = field.type === 'password';
+  field.type = isPass ? 'text' : 'password';
+  btn.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+}
+
+function fillAdmin() {
+  document.getElementById('login-email').value = 'admin@cedratec.ma';
+  document.getElementById('login-password').value = 'admin123';
+}
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('role-client').classList.toggle('selected', role === 'client');
+}
+
+function showError(id, msg) {
+  const el = document.getElementById(id);
+  el.innerHTML = '<i class="fas fa-exclamation-circle mr-1"></i>' + msg;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 4000);
+}
+
+function showSuccess(id, msg) {
+  const el = document.getElementById(id);
+  el.innerHTML = '<i class="fas fa-check-circle mr-1"></i>' + msg;
+  el.style.display = 'block';
+}
+
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  if (!email || !password) { showError('login-error', 'Veuillez remplir tous les champs.'); return; }
+
+  const btn = document.getElementById('btn-login');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Connexion...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    const result = Auth.login(email, password);
+    if (result && result.error) {
+      showError('login-error', result.error);
+      btn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Se Connecter';
+      btn.disabled = false;
+    } else if (result) {
+      showSuccess('login-success', `Bienvenue, ${result.nom} !`);
+      const redirect = new URLSearchParams(window.location.search).get('redirect') || (result.role === 'admin' ? 'admin.html' : 'index.html');
+      setTimeout(() => window.location.href = redirect, 800);
+    } else {
+      showError('login-error', 'Email ou mot de passe incorrect.');
+      btn.innerHTML = '<i class="fas fa-sign-in-alt mr-2"></i>Se Connecter';
+      btn.disabled = false;
+    }
+  }, 500);
+}
+
+function doRegister() {
+  const nom = document.getElementById('reg-nom').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+  const terms = document.getElementById('reg-terms').checked;
+
+  if (!nom || !email || !password) { showError('register-error', 'Veuillez remplir tous les champs obligatoires.'); return; }
+  if (password.length < 6) { showError('register-error', 'Le mot de passe doit contenir au moins 6 caractères.'); return; }
+  if (password !== confirm) { showError('register-error', 'Les mots de passe ne correspondent pas.'); return; }
+  if (!terms) { showError('register-error', 'Veuillez accepter les conditions d\'utilisation.'); return; }
+
+  const btn = document.getElementById('btn-register');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Création...';
+  btn.disabled = true;
+
+  // Override role for security - only admin can create admin
+  const users = Auth.getUsers();
+  const societe = document.getElementById('reg-societe').value.trim();
+
+  // Add societe to user object
+  const newUsers = JSON.parse(localStorage.getItem('cedratec_users') || '[]');
+  const existing = newUsers.find(u => u.email === email);
+  if (existing) {
+    showError('register-error', 'Cet email est déjà utilisé.');
+    btn.innerHTML = '<i class="fas fa-user-plus mr-2"></i>Créer mon Compte';
+    btn.disabled = false;
+    return;
+  }
+
+  setTimeout(() => {
+    const user = Auth.register(nom, email, password);
+    if (user) {
+      // Add role and societe
+      const allUsers = JSON.parse(localStorage.getItem('cedratec_users') || '[]');
+      const u = allUsers.find(x => x.email === email);
+      if (u) { u.role = selectedRole; u.societe = societe; localStorage.setItem('cedratec_users', JSON.stringify(allUsers)); localStorage.setItem('cedratec_user', JSON.stringify(u)); }
+
+      showSuccess('register-success', `Compte créé ! Bienvenue, ${nom} !`);
+      setTimeout(() => window.location.href = 'index.html', 1000);
+    } else {
+      showError('register-error', 'Cet email est déjà utilisé.');
+      btn.innerHTML = '<i class="fas fa-user-plus mr-2"></i>Créer mon Compte';
+      btn.disabled = false;
+    }
+  }, 600);
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') {
+    if (document.getElementById('login-form-wrap').style.display !== 'none') doLogin();
+    else doRegister();
+  }
+});
+
+// Switch to register tab if URL has ?tab=register
+if (new URLSearchParams(window.location.search).get('tab') === 'register') switchTab('register');
+</script>
+  <script src="js/chat-widget.js"></script>
+</body>
+</html>

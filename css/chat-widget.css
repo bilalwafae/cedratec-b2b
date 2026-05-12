@@ -1,0 +1,131 @@
+/* ── CHAT WIDGET STYLES ── */
+#cedratec-chat-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(13, 27, 42, 0.75);
+  z-index: 1040;
+  display: none;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.3s;
+  pointer-events: none; /* Ne bloque pas le clic si on veut interagir avec le fond */
+}
+#cedratec-chat-overlay.active {
+  pointer-events: auto;
+  display: block;
+}
+
+#cedratec-chat-widget {
+  position: fixed;
+  bottom: 90px;
+  right: 25px;
+  width: 420px;
+  height: 600px;
+  min-width: 300px;
+  min-height: 400px;
+  max-width: calc(100vw - 40px);
+  max-height: calc(100vh - 100px);
+  background: #12263f;
+  border: 1.5px solid #1e3a57;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px rgba(0,0,0,0.5);
+  z-index: 1050;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  transition: opacity 0.3s, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform: translateY(20px) scale(0.95);
+  opacity: 0;
+}
+
+#cedratec-chat-widget.active {
+  display: flex;
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+#cedratec-chat-widget.maximized {
+  width: calc(100vw - 50px) !important;
+  height: calc(100vh - 120px) !important;
+  bottom: 60px !important;
+  right: 25px !important;
+  transition: all 0.3s ease;
+}
+
+#cedratec-chat-header {
+  background: #0f2035;
+  padding: 12px 18px;
+  border-bottom: 2px solid #00bfff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+#cedratec-chat-header h6 { margin: 0; color: white; font-weight: 700; font-size: 14px; }
+
+.chat-header-actions { display: flex; gap: 15px; align-items: center; }
+.chat-header-actions i { color: #7a9ab5; cursor: pointer; font-size: 16px; transition: color 0.2s; }
+.chat-header-actions i:hover { color: #00bfff; }
+
+#cedratec-chat-iframe { border: none; flex: 1; width: 100%; height: 100%; background: #12263f; }
+
+/* Poignée de redimensionnement */
+.chat-resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 50%, rgba(0, 191, 255, 0.5) 50%);
+  z-index: 1060;
+}
+
+/* Bouton flottant */
+.floating-chat-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 56px;
+  height: 56px;
+  background: #00bfff;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 6px 16px rgba(0,191,255,0.4);
+  z-index: 1060;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.floating-chat-btn:hover { transform: scale(1.1); }
+.floating-chat-btn .badge-ai {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ffc107;
+  color: #000;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 10px;
+  border: 2px solid #12263f;
+}
+
+@media (max-width: 576px) {
+  #cedratec-chat-widget {
+    width: calc(100% - 40px);
+    right: 20px;
+    bottom: 85px;
+  }
+}
+
+/* Overlay invisible pendant le resize pour éviter que l'iframe capture la souris */
+.resize-shield {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1055;
+  display: none;
+}
+.resizing .resize-shield { display: block; }

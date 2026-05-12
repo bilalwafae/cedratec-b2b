@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Demander un Devis — CEDRATEC B2B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Demandez un devis personnalisé pour vos équipements industriels CEDRATEC B2B.">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="css/style.min.css" rel="stylesheet">
+  <link href="css/cedratec.css" rel="stylesheet">
+  <link href="css/chat-widget.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="cedratec-topbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row py-1">
+      <div class="col-lg-6 d-none d-lg-flex align-items-center"><i class="fas fa-file-invoice-dollar mr-2" style="color:#00bfff"></i><small>Gestion des Devis B2B — CEDRATEC</small></div>
+      <div class="col-lg-6 text-lg-right d-flex align-items-center justify-content-end" style="gap:8px">
+        <div id="nav-login"><a href="auth.html" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem"><i class="fas fa-user-circle mr-1"></i>Connexion</a></div>
+        <div id="nav-user" style="display:none">
+          <div class="btn-group">
+            <button class="btn btn-sm dropdown-toggle" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem" data-toggle="dropdown"><i class="fas fa-user-circle mr-1"></i><span id="nav-user-name">Mon Compte</span></button>
+            <div class="dropdown-menu dropdown-menu-right">
+              <a class="dropdown-item" href="commandes.html"><i class="fas fa-box mr-2 text-primary"></i>Mes Commandes</a>
+              <a class="dropdown-item" href="devis.html"><i class="fas fa-file-invoice mr-2 text-primary"></i>Mes Devis</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-danger" onclick="Auth.logout()"><i class="fas fa-sign-out-alt mr-2"></i>Déconnexion</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO BAR -->
+<div class="cedratec-logobar">
+  <div class="container-fluid px-xl-5">
+    <div class="row align-items-center py-2">
+      <div class="col-lg-4">
+        <a href="index.html" class="cedratec-logo">
+          <img src="img/cedratec-logo.png" alt="CEDRATEC" onerror="this.style.display='none'">
+          <div class="cedratec-logo-text">
+            <span class="logo-name">CEDRA<span>TEC</span></span>
+            <span class="logo-tagline">Trading B2B · Équipements Industriels</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <form class="cedratec-search-form" onsubmit="event.preventDefault();window.location.href='catalogue.html?search='+encodeURIComponent(this.querySelector('input').value)">
+          <div class="input-group"><input type="text" class="form-control" placeholder="Rechercher un produit..."><div class="input-group-append"><button class="btn-search" type="submit"><i class="fa fa-search"></i></button></div></div>
+        </form>
+      </div>
+      <div class="col-lg-4 d-none d-lg-block"><div class="cedratec-phone-box"><p>Service Commercial B2B</p><h5><i class="fas fa-phone-alt"></i>+212 5XX-XXXXXX</h5></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="cedratec-navbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row">
+      <div class="col-lg-3 d-none d-lg-block">
+        <a class="cedratec-cat-btn btn d-flex align-items-center justify-content-between w-100" data-toggle="collapse" href="#navbar-vertical"><span><i class="fa fa-bars mr-2"></i>Catégories</span><i class="fa fa-angle-down"></i></a>
+        <nav class="collapse position-absolute cedratec-cat-sidebar navbar navbar-vertical navbar-light align-items-start p-0 bg-white" id="navbar-vertical" style="width:calc(100% - 30px);z-index:999"><div class="navbar-nav w-100" id="cat-sidebar-nav"></div></nav>
+      </div>
+      <div class="col-lg-9">
+        <nav class="navbar navbar-expand-lg navbar-dark py-0 px-0" style="background:transparent">
+          <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
+          <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+            <div class="navbar-nav mr-auto py-0">
+              <a href="index.html" class="nav-item nav-link">Accueil</a>
+              <a href="catalogue.html" class="nav-item nav-link">Catalogue</a>
+              <a href="devis.html" class="nav-item nav-link active">Devis</a>
+              <a href="commandes.html" class="nav-item nav-link">Commandes</a>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
+                
+              <a href="admin.html" id="nav-admin" class="nav-item nav-link" style="display:none"><i class="fas fa-lock mr-1" style="color:#ffc107"></i>Admin</a>
+            </div>
+            <div class="navbar-nav ml-auto py-0 d-none d-lg-flex align-items-center" style="gap:6px">
+              <a href="devis.html" class="btn-devis-nav nav-link"><i class="fas fa-file-invoice-dollar mr-1"></i>Demander un Devis</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="cedratec-page-header">
+  <div class="container-fluid px-xl-5">
+    <h1><i class="fas fa-file-invoice-dollar mr-2"></i>Gestion des Devis</h1>
+    <nav class="breadcrumb mt-2">
+      <a class="breadcrumb-item" href="index.html">Accueil</a>
+      <span class="breadcrumb-item active">Devis</span>
+    </nav>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container-fluid px-xl-5 py-4">
+
+  <!-- TABS: Nouveau devis / Mes devis -->
+  <ul class="nav nav-tabs mb-4" style="border-bottom:2px solid var(--gray-200)">
+    <li class="nav-item">
+      <a class="nav-link active" id="tab-new" href="#" onclick="showTab('new');return false;" style="font-weight:600;color:var(--navy);border-radius:10px 10px 0 0;background:white;border:2px solid var(--gray-200);border-bottom:2px solid white">
+        <i class="fas fa-plus-circle mr-2" style="color:var(--primary)"></i>Nouveau Devis
+      </a>
+    </li>
+    <li class="nav-item" id="tab-list-li">
+      <a class="nav-link" id="tab-list" href="#" onclick="showTab('list');return false;" style="font-weight:600;color:var(--steel);border-radius:10px 10px 0 0">
+        <i class="fas fa-list mr-2"></i>Mes Devis
+      </a>
+    </li>
+  </ul>
+
+  <!-- NEW DEVIS FORM -->
+  <div id="section-new">
+    <div class="row">
+      <div class="col-lg-7">
+        <div class="devis-form-card">
+          <h5 style="color:var(--navy);font-weight:700;margin-bottom:20px"><i class="fas fa-file-invoice mr-2" style="color:var(--primary)"></i>Formulaire de Demande de Devis</h5>
+
+          <!-- Product preview (if coming from product page) -->
+          <div id="produit-preview-wrap" style="display:none">
+            <div class="devis-produit-preview">
+              <img id="prev-img" src="" alt="" onerror="this.src='img/product-1.jpg'">
+              <div>
+                <div class="prod-name" id="prev-nom"></div>
+                <div class="prod-prix" id="prev-prix"></div>
+                <small style="color:var(--steel);font-size:0.78rem">Produit sélectionné</small>
+              </div>
+            </div>
+          </div>
+
+          <form id="devis-form">
+            <div id="guest-fields">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nom complet *</label>
+                  <input type="text" class="form-control cedratec-input" id="d-nom" placeholder="Votre nom et prénom" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Email *</label>
+                  <input type="email" class="form-control cedratec-input" id="d-email" placeholder="votre@email.ma" required>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Téléphone</label>
+                  <input type="tel" class="form-control cedratec-input" id="d-tel" placeholder="+212 6XX-XXXXXX">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Société</label>
+                  <input type="text" class="form-control cedratec-input" id="d-societe" placeholder="Nom de votre entreprise">
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Produit(s) concerné(s) *</label>
+              <input type="text" class="form-control cedratec-input" id="d-produit" placeholder="Ex: Capteur de proximité inductif, Pompe multicellulaire..." required>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Quantité souhaitée</label>
+                <input type="number" class="form-control cedratec-input" id="d-quantite" placeholder="Ex: 5" min="1" value="1">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Délai souhaité</label>
+                <select class="form-control cedratec-input" id="d-delai">
+                  <option>Dès que possible</option>
+                  <option>Sous 1 semaine</option>
+                  <option>Sous 1 mois</option>
+                  <option>Sans urgence</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Message / Spécifications techniques</label>
+              <textarea class="form-control cedratec-input" id="d-message" rows="4" placeholder="Décrivez vos besoins spécifiques, les conditions d'utilisation, les normes requises..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="padding:14px;border-radius:10px;font-weight:700;font-size:1rem">
+              <i class="fas fa-paper-plane mr-2"></i>Envoyer ma Demande de Devis
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sidebar info -->
+      <div class="col-lg-5 mt-4 mt-lg-0">
+        <div style="background:var(--gradient-primary);border-radius:16px;padding:28px;color:white;margin-bottom:20px">
+          <h5 style="color:white;font-weight:700"><i class="fas fa-clock mr-2" style="color:#00bfff"></i>Réponse Rapide</h5>
+          <p style="font-size:0.9rem;opacity:0.9">Notre équipe commerciale vous répond sous <strong style="color:#00bfff">24h ouvrées</strong> avec une offre personnalisée.</p>
+          <hr style="border-color:rgba(255,255,255,0.2)">
+          <h5 style="color:white;font-weight:700"><i class="fas fa-certificate mr-2" style="color:#00bfff"></i>Qualité Certifiée</h5>
+          <p style="font-size:0.9rem;opacity:0.9">Tous nos produits respectent les normes CE, ISO et EN en vigueur.</p>
+          <hr style="border-color:rgba(255,255,255,0.2)">
+          <h5 style="color:white;font-weight:700"><i class="fas fa-headset mr-2" style="color:#00bfff"></i>Support Dédié</h5>
+          <p style="font-size:0.9rem;opacity:0.9">Un expert technique disponible pour vous conseiller sur vos besoins spécifiques.</p>
+          <a href="contact.html" class="btn btn-sm mt-2" style="background:rgba(0,191,255,0.25);color:#00bfff;border:1px solid rgba(0,191,255,0.5);border-radius:8px;width:100%">
+            <i class="fas fa-phone mr-1"></i>Nous Appeler Directement
+          </a>
+        </div>
+        <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow-sm)">
+          <h6 style="color:var(--navy);font-weight:700;margin-bottom:16px"><i class="fas fa-boxes mr-2" style="color:var(--primary)"></i>Parcourir le Catalogue</h6>
+          <div id="quick-cats"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MY DEVIS LIST -->
+  <div id="section-list" style="display:none">
+    <div id="devis-login-notice" class="text-center py-5" style="display:none">
+      <i class="fas fa-lock fa-3x mb-3" style="color:var(--steel);opacity:0.5"></i>
+      <h5 style="color:var(--steel)">Connectez-vous pour voir vos devis</h5>
+      <a href="auth.html" class="btn btn-primary mt-3"><i class="fas fa-sign-in-alt mr-2"></i>Se Connecter</a>
+    </div>
+    <div id="devis-empty" class="text-center py-5" style="display:none">
+      <i class="fas fa-file-invoice fa-3x mb-3" style="color:var(--steel);opacity:0.4"></i>
+      <h5 style="color:var(--steel)">Aucun devis soumis</h5>
+      <a href="#" class="btn btn-primary mt-3" onclick="showTab('new');return false;"><i class="fas fa-plus mr-2"></i>Faire ma première demande</a>
+    </div>
+    <div id="devis-list"></div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal fade" id="successModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px;overflow:hidden">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-check-circle mr-2"></i>Devis Envoyé !</h5>
+        <button type="button" class="close" data-dismiss="modal" style="color:white">&times;</button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <i class="fas fa-check-circle fa-4x mb-3" style="color:var(--success)"></i>
+        <h5 style="color:var(--navy)">Votre demande de devis a été envoyée avec succès</h5>
+        <p style="color:var(--steel)" id="devis-confirm-id"></p>
+        <p style="color:var(--steel);font-size:0.9rem">Notre équipe commerciale vous contactera sous 24h ouvrées.</p>
+      </div>
+      <div class="modal-footer justify-content-center">
+        <a href="catalogue.html" class="btn btn-outline-primary" style="border-radius:8px">Continuer le Shopping</a>
+        <a href="#" class="btn btn-primary" style="border-radius:8px" onclick="showTab('list');$('#successModal').modal('hide');return false;">Voir mes Devis</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="cedratec-footer" style="margin-top:40px">
+  <div class="container-fluid px-xl-5"><div class="row pt-2 pb-3"><div class="col-lg-4 mb-4"><h5>CEDRATEC TRADING</h5><p style="font-size:0.86rem">Votre partenaire industriel B2B au Maroc.</p><div class="contact-item"><i class="fas fa-envelope"></i><span>contact@cedratec.ma</span></div></div><div class="col-lg-4 mb-4"><h5>Navigation</h5><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="contact.html">Contact</a></div><div class="col-lg-4 mb-4"><h5>Espace Client</h5><a href="auth.html">Connexion</a><a href="commandes.html">Mes Commandes</a></div></div></div>
+  <div class="cedratec-footer-bottom"><div class="container-fluid px-xl-5"><p>© 2026 <a href="index.html">CEDRATEC TRADING</a>. Tous droits réservés.</p></div></div>
+</div>
+
+<a href="#" class="btn btn-primary back-to-top" style="bottom: 95px; right: 28px; border-radius: 12px; transition: 0.5s;"><i class="fa fa-angle-double-up"></i></a>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cedratec.js"></script>
+<script>
+function renderCatSidebar() {
+  const nav = document.getElementById('cat-sidebar-nav');
+  if(!nav) return;
+  nav.innerHTML = CEDRATEC_CATEGORIES.map(c=>`<a href="catalogue.html?cat=${c.slug}" class="nav-item nav-link"><i class="fas ${c.icon} mr-2" style="color:var(--primary)"></i>${c.nom}</a>`).join('');
+}
+
+function showTab(tab) {
+  document.getElementById('section-new').style.display = tab === 'new' ? 'block' : 'none';
+  document.getElementById('section-list').style.display = tab === 'list' ? 'block' : 'none';
+  document.getElementById('tab-new').className = `nav-link ${tab==='new'?'active':''}`;
+  document.getElementById('tab-list').className = `nav-link ${tab==='list'?'active':''}`;
+  document.getElementById('tab-new').style.cssText = tab==='new' ? 'font-weight:600;color:var(--navy);border-radius:10px 10px 0 0;background:white;border:2px solid var(--gray-200);border-bottom:2px solid white' : 'font-weight:600;color:var(--steel);border-radius:10px 10px 0 0';
+  document.getElementById('tab-list').style.cssText = tab==='list' ? 'font-weight:600;color:var(--navy);border-radius:10px 10px 0 0;background:white;border:2px solid var(--gray-200);border-bottom:2px solid white' : 'font-weight:600;color:var(--steel);border-radius:10px 10px 0 0';
+  if (tab === 'list') loadDevisList();
+}
+
+function loadDevisList() {
+  const user = Auth.getUser();
+  const loginNotice = document.getElementById('devis-login-notice');
+  const emptyEl = document.getElementById('devis-empty');
+  const listEl = document.getElementById('devis-list');
+
+  if (!user) { loginNotice.style.display='block'; emptyEl.style.display='none'; listEl.innerHTML=''; return; }
+  loginNotice.style.display='none';
+
+  const userDevis = Devis.getUserDevis(user.id);
+  if (userDevis.length === 0) { emptyEl.style.display='block'; listEl.innerHTML=''; return; }
+  emptyEl.style.display='none';
+
+  listEl.innerHTML = userDevis.reverse().map(d => `
+    <div class="devis-card">
+      <div class="d-flex justify-content-between align-items-start flex-wrap" style="gap:8px">
+        <div>
+          <div class="devis-id"><i class="fas fa-hashtag mr-1"></i>${d.id}</div>
+          <div class="devis-produit mt-1">${d.produits || 'Produit(s) divers'}</div>
+          ${d.message ? `<p style="font-size:0.82rem;color:var(--steel);margin-top:6px">${d.message.slice(0,100)}${d.message.length>100?'…':''}</p>` : ''}
+        </div>
+        <div class="text-right">
+          ${getStatusBadge(d.statut)}
+          <div class="devis-date mt-1"><i class="fas fa-calendar mr-1"></i>${formatDate(d.createdAt)}</div>
+        </div>
+      </div>
+      ${d.reponse ? `<div class="mt-3 p-3" style="background:rgba(40,167,69,0.08);border-radius:8px;border-left:3px solid var(--success)"><strong style="color:var(--success);font-size:0.82rem"><i class="fas fa-reply mr-1"></i>Réponse CEDRATEC :</strong><p style="font-size:0.88rem;margin-top:4px;margin-bottom:0">${d.reponse}</p></div>` : ''}
+    </div>`).join('');
+}
+
+// Pre-fill product from URL
+function initFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  const prodId = params.get('produit');
+  if (prodId) {
+    const p = getProduitById(parseInt(prodId));
+    if (p) {
+      document.getElementById('d-produit').value = p.nom;
+      document.getElementById('produit-preview-wrap').style.display = 'block';
+      document.getElementById('prev-img').src = getImagePath(p.categorie_id, p.image);
+      document.getElementById('prev-nom').textContent = p.nom;
+      document.getElementById('prev-prix').textContent = p.prix;
+    }
+  }
+
+  // Pre-fill user info if logged in
+  const user = Auth.getUser();
+  if (user) {
+    document.getElementById('d-nom').value = user.nom;
+    document.getElementById('d-email').value = user.email;
+    document.getElementById('guest-fields').style.opacity = '0.7';
+  }
+  if (user && user.role === 'admin') {
+    const na = document.getElementById('nav-admin');
+    if(na) na.style.display = 'block';
+  }
+}
+
+// Quick categories
+function renderQuickCats() {
+  const el = document.getElementById('quick-cats');
+  if (!el) return;
+  el.innerHTML = CEDRATEC_CATEGORIES.slice(0, 6).map(c => `
+    <a href="catalogue.html?cat=${c.slug}" style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:8px;color:var(--navy);text-decoration:none;font-size:0.85rem;transition:all 0.2s;margin-bottom:4px" onmouseover="this.style.background='var(--gray-100)'" onmouseout="this.style.background='transparent'">
+      <i class="fas ${c.icon}" style="color:var(--primary);width:18px"></i>${c.nom}
+    </a>`).join('');
+}
+
+// Submit devis
+document.getElementById('devis-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const user = Auth.getUser();
+  const nom = document.getElementById('d-nom').value;
+  const email = document.getElementById('d-email').value;
+  const produit = document.getElementById('d-produit').value;
+  const quantite = document.getElementById('d-quantite').value;
+  const delai = document.getElementById('d-delai').value;
+  const message = document.getElementById('d-message').value;
+
+  const devisUser = user || { id: 'guest', nom, email };
+  const d = Devis.create(produit, `Qté: ${quantite} | Délai: ${delai}\n${message}`, devisUser);
+
+  document.getElementById('devis-confirm-id').textContent = `Référence : ${d.id}`;
+  $('#successModal').modal('show');
+  this.reset();
+  document.getElementById('produit-preview-wrap').style.display = 'none';
+});
+
+renderCatSidebar();
+renderQuickCats();
+initFromURL();
+
+// If ?tab=list open list tab automatically
+if (new URLSearchParams(window.location.search).get('tab') === 'list') showTab('list');
+</script>
+  <script src="js/chat-widget.js"></script>
+</body>
+</html>

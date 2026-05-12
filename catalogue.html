@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Catalogue Industriel — CEDRATEC B2B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catalogue complet CEDRATEC B2B — 130+ produits industriels : capteurs, pompes, pneumatique, protection, mesure et plus.">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="css/style.min.css" rel="stylesheet">
+  <link href="css/cedratec.css" rel="stylesheet">
+  <link href="css/chat-widget.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="cedratec-topbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row py-1">
+      <div class="col-lg-6 d-none d-lg-flex align-items-center">
+        <i class="fas fa-industry mr-2" style="color:#00bfff"></i>
+        <small>Catalogue B2B Industriel — 130+ Produits</small>
+      </div>
+      <div class="col-lg-6 text-lg-right d-flex align-items-center justify-content-end" style="gap:8px">
+        <div id="nav-login"><a href="auth.html" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem"><i class="fas fa-user-circle mr-1"></i>Connexion</a></div>
+        <div id="nav-user" style="display:none">
+          <div class="btn-group">
+            <button class="btn btn-sm dropdown-toggle" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem" data-toggle="dropdown">
+              <i class="fas fa-user-circle mr-1"></i><span id="nav-user-name">Mon Compte</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-right">
+              <a class="dropdown-item" href="commandes.html"><i class="fas fa-box mr-2 text-primary"></i>Mes Commandes</a>
+              <a class="dropdown-item" href="devis.html"><i class="fas fa-file-invoice mr-2 text-primary"></i>Mes Devis</a>
+              <div id="admin-drop-item" style="display:none"><div class="dropdown-divider"></div><a class="dropdown-item" href="admin.html"><i class="fas fa-cog mr-2 text-warning"></i>Administration</a></div>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-danger" onclick="Auth.logout()"><i class="fas fa-sign-out-alt mr-2"></i>Déconnexion</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO BAR -->
+<div class="cedratec-logobar">
+  <div class="container-fluid px-xl-5">
+    <div class="row align-items-center py-2">
+      <div class="col-lg-4 col-md-5">
+        <a href="index.html" class="cedratec-logo">
+          <img src="img/cedratec-logo.png" alt="CEDRATEC" onerror="this.style.display='none'">
+          <div class="cedratec-logo-text">
+            <span class="logo-name">CEDRA<span>TEC</span></span>
+            <span class="logo-tagline">Trading B2B · Équipements Industriels</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-7 mt-2 mt-md-0">
+        <form class="cedratec-search-form" id="search-form">
+          <div class="input-group">
+            <input type="text" class="form-control" placeholder="Rechercher un produit..." id="search-input-catalogue">
+            <div class="input-group-append"><button class="btn-search" type="submit"><i class="fa fa-search"></i></button></div>
+          </div>
+        </form>
+      </div>
+      <div class="col-lg-4 d-none d-lg-block">
+        <div class="cedratec-phone-box">
+          <p>Service Commercial B2B</p>
+          <h5><i class="fas fa-phone-alt"></i>+212 5XX-XXXXXX</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="cedratec-navbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row">
+      <div class="col-lg-3 d-none d-lg-block">
+        <a class="cedratec-cat-btn btn d-flex align-items-center justify-content-between w-100" data-toggle="collapse" href="#navbar-vertical">
+          <span><i class="fa fa-bars mr-2"></i>Catégories</span>
+          <i class="fa fa-angle-down"></i>
+        </a>
+        <nav class="collapse position-absolute cedratec-cat-sidebar navbar navbar-vertical navbar-light align-items-start p-0 bg-white" id="navbar-vertical" style="width:calc(100% - 30px);z-index:999">
+          <div class="navbar-nav w-100" id="cat-sidebar-nav"></div>
+        </nav>
+      </div>
+      <div class="col-lg-9">
+        <nav class="navbar navbar-expand-lg navbar-dark py-0 px-0" style="background:transparent">
+          <a href="index.html" class="text-decoration-none d-block d-lg-none p-3">
+            <span style="font-size:1.3rem;font-weight:800;color:white">CEDRA<span style="color:#00bfff">TEC</span></span>
+          </a>
+          <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
+          <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+            <div class="navbar-nav mr-auto py-0">
+              <a href="index.html" class="nav-item nav-link">Accueil</a>
+              <a href="catalogue.html" class="nav-item nav-link active">Catalogue</a>
+              <a href="devis.html" class="nav-item nav-link">Devis</a>
+              <a href="commandes.html" class="nav-item nav-link">Commandes</a>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
+                
+              <a href="admin.html" class="nav-item nav-link" id="nav-admin" style="display:none"><i class="fas fa-lock mr-1" style="color:#ffc107"></i>Admin</a>
+            </div>
+            <div class="navbar-nav ml-auto py-0 d-none d-lg-flex align-items-center" style="gap:6px">
+              <a href="devis.html" class="btn-devis-nav nav-link"><i class="fas fa-file-invoice-dollar mr-1"></i>Demander un Devis</a>
+              <a href="cart_cedratec.html" class="btn px-0 ml-2">
+                <i class="fas fa-shopping-cart" style="color:#00bfff"></i>
+                <span class="cart-badge badge" style="color:#00bfff;border:1px solid #00bfff;border-radius:50%;padding-bottom:2px">0</span>
+              </a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="cedratec-page-header">
+  <div class="container-fluid px-xl-5">
+    <h1 id="page-header-title"><i class="fas fa-industry mr-2"></i>Catalogue Industriel</h1>
+    <nav class="breadcrumb mt-2">
+      <a class="breadcrumb-item" href="index.html">Accueil</a>
+      <span class="breadcrumb-item active" id="breadcrumb-active">Catalogue</span>
+    </nav>
+    <p class="mt-2" style="color:rgba(255,255,255,0.8);font-size:0.9rem" id="page-sub">Découvrez nos <strong id="prod-count" style="color:#00bfff">130+</strong> produits industriels professionnels</p>
+  </div>
+</div>
+
+<!-- SHOP CONTENT -->
+<div class="container-fluid pb-5">
+  <div class="row px-xl-5">
+
+    <!-- SIDEBAR -->
+    <div class="col-lg-3 col-md-4 mb-4">
+      <div class="cedratec-shop-sidebar">
+
+        <!-- Search -->
+        <div class="sidebar-section">
+          <div class="sidebar-title"><i class="fas fa-search mr-2"></i>Rechercher</div>
+          <form id="sidebar-search-form">
+            <div class="input-group">
+              <input type="text" class="form-control" placeholder="Nom, description, specs..." id="sidebar-search" style="border-radius:8px 0 0 8px;border:2px solid #e9ecef;font-size:0.87rem">
+              <div class="input-group-append"><button class="btn btn-primary btn-sm" type="submit"><i class="fa fa-search"></i></button></div>
+            </div>
+            <small style="color:#6c757d;font-size:0.75rem;margin-top:5px;display:block"><i class="fas fa-info-circle mr-1"></i>Recherche dans nom, description et caractéristiques</small>
+          </form>
+        </div>
+
+        <!-- Advanced Characteristics Search -->
+        <div class="sidebar-section">
+          <div class="sidebar-title" data-toggle="collapse" data-target="#adv-search-panel" style="cursor:pointer;user-select:none">
+            <i class="fas fa-sliders-h mr-2"></i>Recherche Avancée
+            <i class="fas fa-chevron-down ml-auto" id="adv-chevron" style="font-size:0.75rem;transition:transform 0.2s"></i>
+          </div>
+          <div id="adv-search-panel" class="collapse">
+            <p style="font-size:0.75rem;color:#6c757d;margin-bottom:10px" id="adv-search-desc">Filtrez par paramètres techniques :</p>
+            <div id="adv-filters-container">
+              <!-- Les filtres dynamiques seront insérés ici -->
+            </div>
+            
+            <!-- Mot-clé caractéristique libre (toujours présent) -->
+            <div class="adv-filter-group">
+              <label class="adv-filter-label"><i class="fas fa-keyboard mr-1"></i>Mot-clé technique</label>
+              <input type="text" id="adv-keyword" class="form-control form-control-sm" placeholder="ex: inox, PTFE, 1000A..." oninput="applyAdvancedFilters()" style="border-radius:6px;border:1px solid #dee2e6">
+            </div>
+
+            <button class="btn btn-sm btn-outline-secondary w-100 mt-2" onclick="clearAdvancedFilters()" style="border-radius:8px;font-size:0.78rem">
+              <i class="fas fa-times mr-1"></i>Effacer les filtres avancés
+            </button>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="sidebar-section">
+          <div class="sidebar-title"><i class="fas fa-th mr-2"></i>Catégories</div>
+          <button class="cat-filter-btn active" data-cat="" onclick="filterByCategory(this, '')">
+            <i class="fas fa-boxes"></i>Tous les produits
+            <span class="badge badge-primary ml-auto" style="font-size:0.7rem">130+</span>
+          </button>
+          <div id="sidebar-cats"></div>
+        </div>
+
+        <!-- Availability -->
+        <div class="sidebar-section">
+          <div class="sidebar-title"><i class="fas fa-check-circle mr-2"></i>Disponibilité</div>
+          <div class="custom-control custom-checkbox mb-2">
+            <input type="checkbox" class="custom-control-input" id="dispo-all" checked onchange="filterByAvailability(null)">
+            <label class="custom-control-label" for="dispo-all">Tous</label>
+          </div>
+          <div class="custom-control custom-checkbox mb-2">
+            <input type="checkbox" class="custom-control-input" id="dispo-yes" onchange="filterByAvailability(true)">
+            <label class="custom-control-label" for="dispo-yes">En stock</label>
+          </div>
+        </div>
+
+        <!-- CTA Devis -->
+        <div style="background:var(--gradient-primary);border-radius:12px;padding:20px;text-align:center">
+          <i class="fas fa-file-invoice-dollar fa-2x mb-2" style="color:#00bfff"></i>
+          <p style="color:white;font-size:0.85rem;margin-bottom:12px">Besoin d'un prix spécial ?</p>
+          <a href="devis.html" class="btn btn-sm w-100" style="background:#00bfff;color:#0d1b5e;font-weight:700;border-radius:8px">Demander un Devis</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <div class="col-lg-9 col-md-8">
+      <!-- Toolbar -->
+      <div class="d-flex align-items-center justify-content-between mb-4 p-3 bg-white rounded shadow-sm">
+        <div style="font-size:0.88rem;color:var(--steel)">
+          <span id="results-info">Affichage de <strong id="showing-count">0</strong> produits</span>
+        </div>
+        <div class="d-flex align-items-center" style="gap:8px">
+          <div class="btn-group">
+            <button class="btn btn-sm btn-primary" id="btn-grid" onclick="setView('grid')"><i class="fa fa-th-large"></i></button>
+            <button class="btn btn-sm btn-light" id="btn-list" onclick="setView('list')"><i class="fa fa-bars"></i></button>
+          </div>
+          <select class="form-control form-control-sm" id="sort-select" onchange="sortProducts()" style="border-radius:8px;border:2px solid var(--gray-200);font-size:0.87rem">
+            <option value="default">Tri par défaut</option>
+            <option value="name-asc">Nom A → Z</option>
+            <option value="name-desc">Nom Z → A</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div class="row" id="products-grid"></div>
+
+      <!-- Pagination -->
+      <div id="pagination-wrap" class="mt-3"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="cedratec-footer">
+  <div class="container-fluid px-xl-5">
+    <div class="row pt-2 pb-3">
+      <div class="col-lg-4 mb-4">
+        <h5>CEDRATEC TRADING</h5>
+        <p style="font-size:0.86rem;line-height:1.8">Votre partenaire industriel B2B au Maroc. Équipements certifiés, livraison nationale, devis personnalisés.</p>
+        <div class="contact-item"><i class="fas fa-envelope"></i><span>contact@cedratec.ma</span></div>
+        <div class="contact-item"><i class="fas fa-phone-alt"></i><span>+212 5XX-XXXXXX</span></div>
+      </div>
+      <div class="col-lg-2 col-md-4 mb-4">
+        <h5>Navigation</h5>
+        <a href="index.html">Accueil</a>
+        <a href="catalogue.html">Catalogue</a>
+        <a href="devis.html">Devis</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="col-lg-3 col-md-4 mb-4">
+        <h5>Catégories</h5>
+        <a href="catalogue.html?cat=capteurs_industriels">Capteurs Industriels</a>
+        <a href="catalogue.html?cat=pompes_filtres">Pompes & Filtres</a>
+        <a href="catalogue.html?cat=pneumatique">Pneumatique</a>
+        <a href="catalogue.html?cat=equipements_protection">Protection</a>
+        <a href="catalogue.html?cat=balance">Balances</a>
+      </div>
+      <div class="col-lg-3 col-md-4 mb-4">
+        <h5>Espace Client</h5>
+        <a href="auth.html">Connexion / Inscription</a>
+        <a href="commandes.html">Mes Commandes</a>
+        <a href="devis.html">Mes Devis</a>
+      </div>
+    </div>
+  </div>
+  <div class="cedratec-footer-bottom">
+    <div class="container-fluid px-xl-5">
+      <p>© 2026 <a href="index.html">CEDRATEC TRADING</a>. Tous droits réservés.</p>
+    </div>
+  </div>
+</div>
+
+<a href="#" class="btn btn-primary back-to-top" style="bottom: 95px; right: 28px; border-radius: 12px; transition: 0.5s;"><i class="fa fa-angle-double-up"></i></a>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cedratec.js"></script>
+<style>
+.adv-filter-group { margin-bottom: 10px; }
+.adv-filter-label { font-size:0.75rem; font-weight:600; color:#495057; margin-bottom:4px; display:block; }
+.adv-select { border-radius:6px; border:1px solid #dee2e6; font-size:0.82rem; }
+.match-chars-badge { display:inline-block; background:linear-gradient(135deg,#e3f2fd,#bbdefb); color:#1565c0; font-size:0.65rem; font-weight:700; padding:2px 7px; border-radius:10px; margin-top:4px; border:1px solid #90caf9; }
+.match-highlight { background:#fff176; border-radius:2px; padding:0 1px; font-weight:600; }
+.chars-snippet { font-size:0.73rem; color:#555; margin-top:5px; padding:4px 8px; background:#f8f9fa; border-radius:6px; border-left:3px solid #1e3a8a; line-height:1.5; }
+#adv-search-panel .collapse.show ~ .sidebar-title #adv-chevron,
+#adv-chevron.open { transform: rotate(180deg); }
+</style>
+<script>
+const ITEMS_PER_PAGE = 12;
+let currentPage = 1;
+let filteredProducts = [...CEDRATEC_PRODUITS];
+let currentAdvFilters = { pression:'', tension:'', norme:'', temp:'', keyword:'' };
+let currentView = 'grid';
+let currentSearch = '';
+let currentCat = null;
+
+function getAdvScopeProducts() {
+  return currentCat
+    ? CEDRATEC_PRODUITS.filter(p => p.categorie_id === currentCat)
+    : CEDRATEC_PRODUITS;
+}
+
+function uniqueSorted(arr) {
+  return [...new Set(arr)].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true, sensitivity: 'base' }));
+}
+
+function extractAdvOptions(products) {
+  const pressures = [];
+  const powers = [];
+  const normes = [];
+  const temps = [];
+
+  products.forEach(p => {
+    const chars = (p.caracteristiques || '').split('|').map(s => s.trim());
+    chars.forEach(part => {
+      const lower = part.toLowerCase();
+
+      // Pression / PN / bar
+      if (lower.includes('pression') || lower.includes('pn') || lower.includes('bar')) {
+        const barMatches = part.match(/\d+(?:[.,]\d+)?\s*bar/gi) || [];
+        barMatches.forEach(m => pressures.push(m.replace(/\s+/g, ' ').trim()));
+        const pnMatches = part.match(/\bPN\s*\d+\b/gi) || [];
+        pnMatches.forEach(m => pressures.push(m.replace(/\s+/g, '').toUpperCase()));
+      }
+
+      // Alimentation / énergie / puissance
+      if (lower.includes('alimentation') || lower.includes('puissance') || lower.includes('moteur') || lower.includes('air') || lower.includes('batterie')) {
+        const vMatches = part.match(/\d{1,4}\s*V(?:\s*(?:AC|DC))?/gi) || [];
+        vMatches.forEach(m => powers.push(m.replace(/\s+/g, ' ').trim().toUpperCase()));
+        if (lower.includes('air comprim')) powers.push('Air comprimé');
+        if (lower.includes('batterie')) powers.push('Batterie');
+        if (lower.includes('diesel')) powers.push('Diesel');
+        if (lower.includes('essence')) powers.push('Essence');
+      }
+
+      // Normes / indices
+      const normMatches = part.match(/\b(IP\d{2}|ATEX|CE|ISO(?:\s?\d+)?|EN\s?\d+|DIN|ANSI|NPN\/PNP|API\s?\d+[A-Z]?|MID|IEC\s?\d+|OIML)\b/gi) || [];
+      normMatches.forEach(m => normes.push(m.replace(/\s+/g, ' ').trim().toUpperCase()));
+
+      // Température (valeurs °C)
+      if (lower.includes('temp') || part.includes('°C')) {
+        const tMatches = part.match(/-?\d+\s*°C/gi) || [];
+        tMatches.forEach(m => temps.push(m.replace(/\s+/g, '').toUpperCase()));
+      }
+    });
+  });
+
+  return {
+    pression: uniqueSorted(pressures),
+    tension: uniqueSorted(powers),
+    norme: uniqueSorted(normes),
+    temp: uniqueSorted(temps),
+  };
+}
+
+function refillAdvSelect(selectId, values, selectedValue, allLabel = 'Toutes') {
+  const select = document.getElementById(selectId);
+  if (!select) return;
+  const options = [`<option value="">${allLabel}</option>`]
+    .concat(values.map(v => `<option value="${v}">${v}</option>`));
+  select.innerHTML = options.join('');
+  if (selectedValue && values.includes(selectedValue)) {
+    select.value = selectedValue;
+  } else {
+    select.value = '';
+  }
+}
+
+function updateAdvancedFiltersUI() {
+  const container = document.getElementById('adv-filters-container');
+  const desc = document.getElementById('adv-search-desc');
+  const title = document.querySelector('[data-target="#adv-search-panel"]');
+  
+  // Effacer les filtres existants
+  container.innerHTML = '';
+  
+  // Réinitialiser les filtres actifs
+  currentAdvFilters = {};
+  
+  if (currentCat && CEDRATEC_CATEGORY_FILTERS[currentCat]) {
+    const catFilters = CEDRATEC_CATEGORY_FILTERS[currentCat];
+    const cat = CEDRATEC_CATEGORIES.find(c => c.id === currentCat);
+    
+    // Mettre à jour le titre et la description
+    if (title) {
+      title.innerHTML = `<i class="fas fa-sliders-h mr-2"></i>Recherche Avancée <span style="font-size:0.72rem;color:#1a7fd4;font-weight:700">(${cat.nom})</span><i class="fas fa-chevron-down ml-auto" id="adv-chevron" style="font-size:0.75rem;transition:transform 0.2s"></i>`;
+    }
+    if (desc) {
+      desc.textContent = `Filtres spécifiques aux ${cat.nom.toLowerCase()} :`;
+    }
+    
+    // Générer les filtres dynamiques
+    catFilters.filters.forEach(filter => {
+      const filterGroup = document.createElement('div');
+      filterGroup.className = 'adv-filter-group';
+      
+      const label = document.createElement('label');
+      label.className = 'adv-filter-label';
+      label.innerHTML = `<i class="fas ${filter.icon} mr-1"></i>${filter.label}`;
+      
+      let input;
+      if (filter.type === 'select') {
+        input = document.createElement('select');
+        input.className = 'form-control form-control-sm adv-select';
+        input.id = `adv-${filter.id}`;
+        input.onchange = () => {
+          currentAdvFilters[filter.id] = input.value;
+          applyAdvancedFilters();
+        };
+        
+        // Ajouter les options
+        filter.options.forEach(option => {
+          const optionElement = document.createElement('option');
+          optionElement.value = option;
+          optionElement.textContent = option || 'Toutes';
+          input.appendChild(optionElement);
+        });
+      } else if (filter.type === 'text') {
+        input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'form-control form-control-sm';
+        input.id = `adv-${filter.id}`;
+        input.placeholder = filter.placeholder || '';
+        input.oninput = () => {
+          currentAdvFilters[filter.id] = input.value;
+          applyAdvancedFilters();
+        };
+      }
+      
+      filterGroup.appendChild(label);
+      filterGroup.appendChild(input);
+      container.appendChild(filterGroup);
+    });
+    
+  } else {
+    // Pas de catégorie sélectionnée - afficher les filtres par défaut
+    if (title) {
+      title.innerHTML = '<i class="fas fa-sliders-h mr-2"></i>Recherche Avancée<i class="fas fa-chevron-down ml-auto" id="adv-chevron" style="font-size:0.75rem;transition:transform 0.2s"></i>';
+    }
+    if (desc) {
+      desc.textContent = 'Sélectionnez une catégorie pour voir les filtres spécifiques :';
+    }
+    
+    // Afficher un message informatif
+    const infoDiv = document.createElement('div');
+    infoDiv.className = 'alert alert-info';
+    infoDiv.style.fontSize = '0.8rem';
+    infoDiv.style.padding = '10px';
+    infoDiv.style.marginBottom = '15px';
+    infoDiv.innerHTML = '<i class="fas fa-info-circle mr-2"></i>Veuillez sélectionner une catégorie pour afficher les filtres de recherche avancés spécifiques.';
+    container.appendChild(infoDiv);
+  }
+}
+
+// Init from URL params
+function initFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  const catSlug = params.get('cat');
+  const search = params.get('search');
+
+  if (catSlug) {
+    const cat = getCategorieBySlug(catSlug);
+    if (cat) {
+      currentCat = cat.id;
+      document.getElementById('page-header-title').innerHTML = `<i class="fas ${cat.icon} mr-2"></i>${cat.nom}`;
+      document.getElementById('breadcrumb-active').textContent = cat.nom;
+      const activeBtn = document.querySelector(`[data-cat="${cat.id}"]`);
+      if (activeBtn) { document.querySelectorAll('.cat-filter-btn').forEach(b=>b.classList.remove('active')); activeBtn.classList.add('active'); }
+    }
+  }
+  updateAdvancedFiltersUI();
+  if (search) {
+    currentSearch = search;
+    document.getElementById('sidebar-search').value = search;
+    document.getElementById('search-input-catalogue').value = search;
+  }
+  applyFilters();
+}
+
+// Sidebar categories
+function renderSidebarCats() {
+  const nav = document.getElementById('sidebar-cats');
+  const counts = {};
+  CEDRATEC_PRODUITS.forEach(p => { counts[p.categorie_id] = (counts[p.categorie_id]||0)+1; });
+  nav.innerHTML = CEDRATEC_CATEGORIES.map(cat => `
+    <button class="cat-filter-btn" data-cat="${cat.id}" onclick="filterByCategory(this,'${cat.id}')">
+      <i class="fas ${cat.icon}"></i>${cat.nom}
+      <span class="badge badge-primary ml-auto" style="font-size:0.7rem">${counts[cat.id]||0}</span>
+    </button>
+  `).join('');
+}
+
+// Sidebar category nav
+function renderCatSidebar() {
+  const nav = document.getElementById('cat-sidebar-nav');
+  if (!nav) return;
+  nav.innerHTML = CEDRATEC_CATEGORIES.map(cat => `
+    <a href="catalogue.html?cat=${cat.slug}" class="nav-item nav-link">
+      <i class="fas ${cat.icon} mr-2" style="color:var(--primary)"></i>${cat.nom}
+    </a>
+  `).join('');
+}
+
+function filterByCategory(btn, catId) {
+  document.querySelectorAll('.cat-filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  currentCat = catId ? parseInt(catId) : null;
+  updateAdvancedFiltersUI();
+  currentPage = 1;
+  applyFilters();
+}
+
+function filterByAvailability(val) {
+  currentPage = 1;
+  applyFilters();
+}
+
+function sortProducts() {
+  currentPage = 1;
+  applyFilters();
+}
+
+function highlight(text, query) {
+  if (!query || query.length < 2) return text;
+  const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="match-highlight">$1</mark>');
+}
+
+function getMatchType(p, q) {
+  if (!q) return null;
+  const ql = q.toLowerCase();
+  if (p.nom.toLowerCase().includes(ql)) return 'nom';
+  if (p.description.toLowerCase().includes(ql)) return 'description';
+  if (p.caracteristiques.toLowerCase().includes(ql)) return 'caracteristiques';
+  return null;
+}
+
+function getCharsSnippet(caracteristiques, query) {
+  if (!query || query.length < 2) return '';
+  const ql = query.toLowerCase();
+  const parts = caracteristiques.split('|');
+  const matching = parts.filter(p => p.toLowerCase().includes(ql));
+  if (!matching.length) return '';
+  return matching.map(m => highlight(m.trim(), query)).join(' | ');
+}
+
+function applyFilters() {
+  let results = [...CEDRATEC_PRODUITS];
+  if (currentCat) results = results.filter(p => p.categorie_id === currentCat);
+
+  const q = currentSearch ? currentSearch.toLowerCase() : '';
+  if (q) {
+    results = results.filter(p =>
+      p.nom.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.caracteristiques.toLowerCase().includes(q)
+    );
+  }
+
+  // Advanced filters on caracteristiques
+  const adv = currentAdvFilters;
+  if (adv.pression) results = results.filter(p => p.caracteristiques.toLowerCase().includes(adv.pression.toLowerCase()));
+  if (adv.tension)  results = results.filter(p => p.caracteristiques.toLowerCase().includes(adv.tension.toLowerCase()));
+  if (adv.norme)    results = results.filter(p => p.caracteristiques.toLowerCase().includes(adv.norme.toLowerCase()));
+  if (adv.temp)     results = results.filter(p => p.caracteristiques.toLowerCase().includes(adv.temp.toLowerCase()));
+  if (adv.keyword)  results = results.filter(p => p.caracteristiques.toLowerCase().includes(adv.keyword.toLowerCase()));
+
+  const sort = document.getElementById('sort-select').value;
+  if (sort === 'name-asc') results.sort((a,b)=>a.nom.localeCompare(b.nom));
+  if (sort === 'name-desc') results.sort((a,b)=>b.nom.localeCompare(a.nom));
+
+  filteredProducts = results;
+  document.getElementById('showing-count').textContent = results.length;
+  document.getElementById('prod-count').textContent = results.length;
+  renderPage();
+  renderPagination();
+}
+
+function applyAdvancedFilters() {
+  // Récupérer les valeurs des filtres dynamiques
+  const keywordInput = document.getElementById('adv-keyword');
+  if (keywordInput) {
+    currentAdvFilters.keyword = keywordInput.value.trim();
+  }
+  
+  currentPage = 1;
+  applyFilters();
+  
+  // Show active count badge on sidebar title
+  const activeCount = Object.values(currentAdvFilters).filter(v=>v).length;
+  const chevron = document.getElementById('adv-chevron');
+  if (chevron) {
+    if (activeCount > 0) {
+      chevron.style.color = '#1e3a8a';
+      chevron.className = 'fas fa-chevron-down ml-auto open';
+    } else {
+      chevron.style.color = '';
+      chevron.className = 'fas fa-chevron-down ml-auto';
+    }
+  }
+}
+
+function clearAdvancedFilters() {
+  currentAdvFilters = {};
+  updateAdvancedFiltersUI();
+  const keywordInput = document.getElementById('adv-keyword');
+  if (keywordInput) {
+    keywordInput.value = '';
+  }
+  currentPage = 1;
+  applyFilters();
+}
+
+function renderPage() {
+  const grid = document.getElementById('products-grid');
+  const start = (currentPage - 1) * ITEMS_PER_PAGE;
+  const page = filteredProducts.slice(start, start + ITEMS_PER_PAGE);
+
+  if (page.length === 0) {
+    grid.innerHTML = `
+      <div class="col-12 text-center py-5">
+        <i class="fas fa-search fa-3x mb-3" style="color:var(--steel);opacity:0.4"></i>
+        <h5 style="color:var(--steel)">Aucun produit trouvé</h5>
+        <p style="color:var(--steel)">Essayez une autre recherche ou catégorie</p>
+        <button class="btn btn-primary" onclick="clearFilters()">Réinitialiser les filtres</button>
+      </div>`;
+    return;
+  }
+
+  if (currentView === 'grid') {
+    grid.innerHTML = page.map(p => {
+      const imgPath = getImagePath(p.categorie_id, p.image);
+      const cat = CEDRATEC_CATEGORIES.find(c => c.id === p.categorie_id);
+      return `
+        <div class="col-lg-4 col-md-6 col-sm-6 pb-1">
+          <div class="product-item bg-light mb-4 cedratec-product-card">
+            <div class="product-img position-relative overflow-hidden">
+              <img class="img-fluid w-100" src="${imgPath}" alt="${p.nom}"
+                   onerror="this.src='img/product-1.jpg'" style="height:200px;object-fit:cover">
+              <div class="product-action">
+                <a class="btn btn-outline-light btn-square" href="produit.html?id=${p.id}" title="Voir détails"><i class="fa fa-eye"></i></a>
+                <a class="btn btn-outline-warning btn-square" href="#" onclick="requestDevis(${p.id});return false;" title="Demander un devis"><i class="fa fa-file-invoice"></i></a>
+                <a class="btn btn-outline-success btn-square" href="#" onclick="addToCart(${p.id});return false;" title="Ajouter au panier"><i class="fa fa-shopping-cart"></i></a>
+              </div>
+              ${cat ? `<span class="cat-badge">${cat.nom.length > 18 ? cat.nom.slice(0,18)+'…' : cat.nom}</span>` : ''}
+              ${p.disponible ? '<span style="position:absolute;top:10px;right:10px;background:rgba(40,167,69,0.9);color:white;font-size:0.65rem;font-weight:700;padding:2px 8px;border-radius:10px">EN STOCK</span>' : ''}
+            </div>
+            <div class="text-center py-3 px-2">
+              <a class="product-title" href="produit.html?id=${p.id}">${highlight(p.nom, currentSearch)}</a>
+              ${(()=>{
+                const matchType = getMatchType(p, currentSearch);
+                const advActive = Object.values(currentAdvFilters).some(v=>v);
+                let badges = '';
+                if (matchType === 'caracteristiques') badges += '<div><span class="match-chars-badge"><i class="fas fa-sliders-h mr-1"></i>Trouvé dans les caractéristiques</span></div>';
+                if (advActive) badges += '<div><span class="match-chars-badge" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);color:#2e7d32;border-color:#a5d6a7"><i class="fas fa-filter mr-1"></i>Filtre technique actif</span></div>';
+                const snippet = getCharsSnippet(p.caracteristiques, currentSearch || currentAdvFilters.keyword);
+                if (snippet) badges += '<div class="chars-snippet">' + snippet + '</div>';
+                return badges;
+              })()}
+              <div class="d-flex align-items-center justify-content-center mt-2 mb-2">
+                <span class="price-badge"><i class="fas fa-tag mr-1"></i>${p.prix}</span>
+              </div>
+              <div class="product-card-actions">
+                <a href="produit.html?id=${p.id}" class="btn btn-sm btn-outline-primary"><i class="fa fa-eye mr-1"></i>Détails</a>
+                <a href="#" class="btn btn-sm btn-primary" onclick="requestDevis(${p.id});return false;"><i class="fa fa-file-invoice mr-1"></i>Devis</a>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  } else {
+    // List view
+    grid.innerHTML = `<div class="col-12">` + page.map(p => {
+      const imgPath = getImagePath(p.categorie_id, p.image);
+      return `
+        <div class="d-flex align-items-center bg-white rounded shadow-sm mb-3 p-3" style="border-left:4px solid var(--primary);gap:16px">
+          <img src="${imgPath}" alt="${p.nom}" onerror="this.src='img/product-1.jpg'"
+               style="width:80px;height:80px;object-fit:contain;border-radius:8px;background:var(--gray-100);padding:4px;flex-shrink:0">
+          <div style="flex:1;min-width:0">
+            <a href="produit.html?id=${p.id}" style="font-weight:600;color:var(--navy);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.nom}</a>
+            <p style="font-size:0.8rem;color:var(--steel);margin:4px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.description.slice(0,80)}…</p>
+            <span class="price-badge" style="font-size:0.78rem">${p.prix}</span>
+          </div>
+          <div style="flex-shrink:0;display:flex;flex-direction:column;gap:6px">
+            <a href="produit.html?id=${p.id}" class="btn btn-sm btn-outline-primary" style="border-radius:8px"><i class="fa fa-eye mr-1"></i>Détails</a>
+            <a href="#" class="btn btn-sm btn-primary" style="border-radius:8px" onclick="requestDevis(${p.id});return false;"><i class="fa fa-file-invoice mr-1"></i>Devis</a>
+          </div>
+        </div>`;
+    }).join('') + `</div>`;
+  }
+}
+
+function renderPagination() {
+  const wrap = document.getElementById('pagination-wrap');
+  const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+  if (totalPages <= 1) { wrap.innerHTML = ''; return; }
+
+  let html = '<nav><ul class="pagination justify-content-center flex-wrap">';
+  html += `<li class="page-item ${currentPage===1?'disabled':''}"><a class="page-link" href="#" onclick="goPage(${currentPage-1});return false;">Précédent</a></li>`;
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === 1 || i === totalPages || (i >= currentPage-2 && i <= currentPage+2)) {
+      html += `<li class="page-item ${i===currentPage?'active':''}"><a class="page-link" href="#" onclick="goPage(${i});return false;">${i}</a></li>`;
+    } else if (i === currentPage-3 || i === currentPage+3) {
+      html += `<li class="page-item disabled"><a class="page-link">…</a></li>`;
+    }
+  }
+  html += `<li class="page-item ${currentPage===totalPages?'disabled':''}"><a class="page-link" href="#" onclick="goPage(${currentPage+1});return false;">Suivant</a></li>`;
+  html += '</ul></nav>';
+  wrap.innerHTML = html;
+}
+
+function goPage(p) {
+  const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
+  if (p < 1 || p > totalPages) return;
+  currentPage = p;
+  renderPage();
+  renderPagination();
+  window.scrollTo({ top: 300, behavior: 'smooth' });
+}
+
+function setView(view) {
+  currentView = view;
+  document.getElementById('btn-grid').className = `btn btn-sm ${view==='grid'?'btn-primary':'btn-light'}`;
+  document.getElementById('btn-list').className = `btn btn-sm ${view==='list'?'btn-primary':'btn-light'}`;
+  renderPage();
+}
+
+function clearFilters() {
+  currentSearch = '';
+  currentCat = null;
+  currentPage = 1;
+  document.getElementById('sidebar-search').value = '';
+  document.getElementById('search-input-catalogue').value = '';
+  document.querySelectorAll('.cat-filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('[data-cat=""]').classList.add('active');
+  updateAdvancedFiltersUI();
+  clearAdvancedFilters();
+}
+
+// Search
+document.getElementById('search-form').addEventListener('submit', e => {
+  e.preventDefault();
+  currentSearch = document.getElementById('search-input-catalogue').value.trim();
+  currentPage = 1;
+  applyFilters();
+});
+document.getElementById('sidebar-search-form').addEventListener('submit', e => {
+  e.preventDefault();
+  currentSearch = document.getElementById('sidebar-search').value.trim();
+  currentPage = 1;
+  applyFilters();
+});
+
+// Update admin
+const user = Auth.getUser();
+if (user && user.role === 'admin') {
+  const ad = document.getElementById('admin-drop-item');
+  const na = document.getElementById('nav-admin');
+  if (ad) ad.style.display = 'block';
+  if (na) na.style.display = 'block';
+}
+
+renderSidebarCats();
+renderCatSidebar();
+updateAdvancedFiltersUI();
+initFromURL();
+
+// Toggle chevron on advanced panel
+document.getElementById('adv-search-panel').addEventListener('show.bs.collapse', () => {
+  document.getElementById('adv-chevron').style.transform = 'rotate(180deg)';
+});
+document.getElementById('adv-search-panel').addEventListener('hide.bs.collapse', () => {
+  document.getElementById('adv-chevron').style.transform = 'rotate(0deg)';
+});
+</script>
+  <script src="js/chat-widget.js"></script>
+</body>
+</html>

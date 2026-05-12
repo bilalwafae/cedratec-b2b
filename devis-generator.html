@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Générateur Devis — CEDRATEC</title>
+
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+/>
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  background:#e8f0f8;
+}
+
+/* ================= ADMIN ================= */
+
+.admin-panel{
+  background:#1a3a5c;
+  color:white;
+  padding:18px 25px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:flex-end;
+}
+
+.admin-panel h1{
+  width:100%;
+  color:#00bfff;
+  font-size:1.1rem;
+}
+
+.admin-field{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+
+.admin-field label{
+  font-size:0.72rem;
+  text-transform:uppercase;
+  font-weight:bold;
+  color:#90c8f0;
+}
+
+.admin-field input{
+  border:none;
+  border-radius:6px;
+  padding:8px 10px;
+  min-width:140px;
+}
+
+.btn{
+  border:none;
+  border-radius:6px;
+  padding:10px 16px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.btn-add{
+  background:#00bfff;
+  color:#082033;
+}
+
+.btn-print{
+  background:#28a745;
+  color:white;
+}
+
+/* ================= WRAPPER ================= */
+
+.devis-wrapper{
+  padding:30px;
+  display:flex;
+  justify-content:center;
+}
+
+/* ================= PAGE ================= */
+
+.devis-sheet{
+
+  width:210mm;
+
+  min-height:200mm;
+
+  background:white;
+
+  padding:10mm;
+
+  box-shadow:0 4px 25px rgba(0,0,0,0.15);
+
+  position:relative;
+
+  overflow:visible;
+}
+
+/* ================= HEADER ================= */
+
+.dv-header{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:10px;
+}
+
+.dv-tagline{
+  text-align:center;
+  border-bottom:2px solid #333;
+  padding-bottom:5px;
+  margin-bottom:18px;
+  font-style:italic;
+}
+
+.dv-logo-zone{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:20px;
+}
+
+.dv-logo-img{
+  width:90px;
+}
+
+.dv-brand-name{
+  font-weight:900;
+  color:#1a3a6e;
+  margin-top:5px;
+}
+
+.dv-devis-num{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.dv-devis-num-row{
+  display:flex;
+  gap:10px;
+}
+
+.dv-devis-num-row .lbl{
+  font-weight:bold;
+}
+
+.dv-devis-num-row .val{
+  font-weight:900;
+}
+
+/* ================= CLIENT ================= */
+
+.dv-client-box{
+  width:55%;
+  margin-left:auto;
+  border:1px solid #555;
+  padding:18px;
+  margin-bottom:20px;
+}
+
+.dv-client-name{
+  text-align:center;
+  font-weight:900;
+}
+
+/* ================= TABLES ================= */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+.dv-info-table{
+  margin-bottom:20px;
+}
+
+.dv-info-table th,
+.dv-lines-table th{
+  background:#1a8fc8;
+  color:white;
+  padding:10px;
+  border:1px solid #1478a8;
+  font-size:0.82rem;
+}
+
+.dv-info-table td,
+.dv-lines-table td{
+  border:1px solid #ccc;
+  padding:10px;
+  font-size:0.88rem;
+}
+
+.dv-lines-table{
+  margin-bottom:20px;
+}
+
+.dv-lines-table td:nth-child(1){
+  text-align:center;
+}
+
+.dv-lines-table td:nth-child(3),
+.dv-lines-table td:nth-child(4){
+  text-align:right;
+}
+
+/* ================= TOTALS ================= */
+
+.dv-totals{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:20px;
+}
+
+.dv-totals-box{
+  width:300px;
+}
+
+.dv-total-row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  border-bottom:1px solid #ddd;
+}
+
+.dv-total-row.grand{
+  font-weight:900;
+  font-size:1rem;
+}
+
+/* ================= CONTENT WRAPPER ================= */
+
+.dv-content{
+  /* wrapper du contenu principal */
+}
+
+/* ================= FOOTER ================= */
+
+.dv-footer{
+  margin-top:30px;
+  padding-top:10px;
+  border-top:1.5px solid #333;
+  text-align:center;
+  font-size:0.72rem;
+  color:#444;
+  line-height:1.7;
+}
+
+.dv-footer div{
+  margin-bottom:2px;
+}
+
+/* ================= INPUTS ================= */
+
+.cell-input{
+  width:100%;
+  border:1px solid #1a8fc8;
+  border-radius:4px;
+  padding:5px;
+}
+
+.qty-input{
+  width:60px;
+  text-align:center;
+}
+
+.pu-input{
+  width:100px;
+  text-align:right;
+}
+
+.btn-remove-row{
+  background:#dc3545;
+  color:white;
+  border:none;
+  border-radius:4px;
+  padding:4px 8px;
+  cursor:pointer;
+}
+
+/* ================= PRINT ================= */
+
+/* Marge basse réservée pour le footer fixe */
+@page{
+  size:A4;
+  margin:10mm 10mm 28mm 10mm;
+}
+
+@media print{
+
+  html, body{
+    background:white;
+    margin:0;
+    padding:0;
+  }
+
+  body{
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  .admin-panel, .no-print{
+    display:none !important;
+  }
+
+  .devis-wrapper{
+    padding:0;
+    margin:0;
+  }
+
+  .devis-sheet{
+    width:100%;
+    height:auto;
+    margin:0;
+    padding:0;
+    box-shadow:none !important;
+    position:static;
+    overflow:visible !important;
+  }
+
+  /*
+   * TECHNIQUE FOOTER IMPRESSION :
+   * position:fixed en @media print = fixé en bas de CHAQUE page,
+   * dans l'espace réservé par la marge @page bottom (28mm).
+   * Le footer ne sera JAMAIS sur une 2ème page séparée.
+   */
+  .dv-footer{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    margin:0;
+    padding-top:3mm;
+    padding-bottom:2mm;
+    border-top:1px solid #333;
+    text-align:center;
+    font-size:8pt;
+    line-height:1.5;
+    color:#444;
+    background:white;
+  }
+
+  .dv-footer div{
+    margin-bottom:0.5mm;
+  }
+
+  /* Tableaux */
+  .dv-lines-table{
+    page-break-inside:auto;
+    width:100%;
+  }
+
+  .dv-lines-table tr{
+    page-break-inside:avoid;
+  }
+
+  .dv-lines-table thead{
+    display:table-header-group;
+  }
+
+  .dv-totals{
+    page-break-inside:avoid;
+  }
+
+  /* Cacher inputs */
+  .cell-input{
+    display:none !important;
+  }
+
+  .print-val{
+    display:inline !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= ADMIN ================= -->
+
+<div class="admin-panel">
+
+  <h1>
+    <i class="fas fa-file-invoice-dollar"></i>
+    Générateur Devis CEDRATEC
+  </h1>
+
+  <div class="admin-field">
+    <label>N° devis</label>
+    <input
+      type="text"
+      id="inp-num"
+      value="2026DV001"
+      oninput="updateDevis()"
+    >
+  </div>
+
+  <div class="admin-field">
+    <label>Réf client</label>
+    <input
+      type="text"
+      id="inp-ref"
+      value="DA"
+      oninput="updateDevis()"
+    >
+  </div>
+
+  <div class="admin-field">
+    <label>Client</label>
+    <input
+      type="text"
+      id="inp-client"
+      value="LA MAISON DU CERAME"
+      oninput="updateDevis()"
+    >
+  </div>
+
+  <div class="admin-field">
+    <label>Date</label>
+    <input
+      type="date"
+      id="inp-date"
+      oninput="updateDevis()"
+    >
+  </div>
+
+  <div class="admin-field">
+    <label>Expédition</label>
+    <input
+      type="text"
+      id="inp-expedition"
+      value="A VOTRE CHARGE"
+      oninput="updateDevis()"
+    >
+  </div>
+
+  <div class="admin-field">
+    <label>Paiement</label>
+    <input
+      type="text"
+      id="inp-paiement"
+      value="CHEQUE A LA LIVRAISON"
+      oninput="updateDevis()"
+    >
+  </div>
+
+  <div class="admin-field">
+    <label>TVA %</label>
+    <input
+      type="number"
+      id="inp-tva"
+      value="20"
+      oninput="updateTotals()"
+    >
+  </div>
+
+  <button
+    class="btn btn-add"
+    onclick="addLine()"
+  >
+    + Ligne produit
+  </button>
+
+  <button
+    class="btn btn-print"
+    onclick="window.print()"
+  >
+    Imprimer / PDF
+  </button>
+
+</div>
+
+<!-- ================= PAGE ================= -->
+
+<div class="devis-wrapper">
+
+<div class="devis-sheet">
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="dv-content">
+
+  <!-- HEADER -->
+
+  <div class="dv-header">
+    <div></div>
+    <div id="dv-ref-top">DV001</div>
+  </div>
+
+  <div class="dv-tagline">
+    Your Trusted partner for industrial solutions
+  </div>
+
+  <!-- LOGO -->
+
+  <div class="dv-logo-zone">
+
+    <div>
+
+      <img
+        src="img/cedratec-logo.png"
+        class="dv-logo-img"
+        onerror="this.style.display='none'"
+      >
+
+      <div class="dv-brand-name">
+        CEDRATEC TRADING
+      </div>
+
+    </div>
+
+    <div class="dv-devis-num">
+
+      <div class="dv-devis-num-row">
+        <span class="lbl">Devis N° :</span>
+        <span class="val" id="dv-num">2026DV001</span>
+      </div>
+
+      <div class="dv-devis-num-row">
+        <span class="lbl">Ref client :</span>
+        <span class="val" id="dv-ref">DA</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CLIENT -->
+
+  <div class="dv-client-box">
+    <div class="dv-client-name" id="dv-client">
+      LA MAISON DU CERAME
+    </div>
+  </div>
+
+  <!-- TABLE INFO -->
+
+  <table class="dv-info-table">
+
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Conditions d'expédition</th>
+        <th>Conditions de paiement</th>
+        <th>Vendeur</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td id="dv-date"></td>
+        <td id="dv-expedition"></td>
+        <td id="dv-paiement"></td>
+        <td>CT</td>
+      </tr>
+    </tbody>
+
+  </table>
+
+  <!-- PRODUITS -->
+
+  <table class="dv-lines-table">
+
+    <thead>
+      <tr>
+        <th>Qté</th>
+        <th>Description</th>
+        <th>Prix unitaire HT</th>
+        <th>Total HT</th>
+      </tr>
+    </thead>
+
+    <tbody id="dv-lines-body"></tbody>
+
+  </table>
+
+  <!-- TOTALS -->
+
+  <div class="dv-totals">
+
+    <div class="dv-totals-box">
+
+      <div class="dv-total-row">
+        <span>Sous-total</span>
+        <span id="dv-sous-total">0,00 MAD</span>
+      </div>
+
+      <div class="dv-total-row">
+        <span>
+          T.V.A (<span id="dv-tva-pct">20</span>%)
+        </span>
+
+        <span id="dv-tva-val">0,00 MAD</span>
+      </div>
+
+      <div class="dv-total-row grand">
+        <span>TOTAL</span>
+        <span id="dv-total">0,00 MAD</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  </div><!-- fin .dv-content -->
+
+  <!-- FOOTER -->
+
+  <div class="dv-footer">
+
+    <div>Patente : 32107520 — IF : 66257263 — RC : 672041 — ICE : 003673435000046</div>
+
+    <div>Siège social : 75 Rue Karatchi 1er ETG Anfa Casablanca  </div>
+    <div>Email : cedratectrading@outlook.com — Tél : 0615475408</div>
+  </div>
+
+</div>
+</div>
+
+<script>
+
+/* ================= DATA ================= */
+
+let lines = [];
+let lineCounter = 0;
+
+/* ================= INIT ================= */
+
+window.addEventListener('DOMContentLoaded', () => {
+
+  const today = new Date();
+
+  document.getElementById('inp-date').value =
+    today.toISOString().split('T')[0];
+
+  updateDevis();
+
+  addLine();
+});
+
+/* ================= FORMAT ================= */
+
+function formatMAD(n){
+
+  return n.toLocaleString(
+    'fr-FR',
+    {
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    }
+  );
+}
+
+/* ================= ADD LINE ================= */
+
+function addLine(){
+
+  lineCounter++;
+
+  const id = lineCounter;
+
+  lines.push({id});
+
+  const tbody =
+    document.getElementById('dv-lines-body');
+
+  const tr = document.createElement('tr');
+
+  tr.id = 'line-' + id;
+
+  tr.innerHTML = `
+
+    <td>
+
+      <input
+        type="number"
+        min="1"
+        value="1"
+        id="qty-${id}"
+        class="cell-input qty-input"
+        oninput="calcLine(${id})"
+      >
+
+      <span
+        class="print-val"
+        id="pqty-${id}"
+        style="display:none"
+      >
+        1
+      </span>
+
+    </td>
+
+    <td>
+
+      <input
+        type="text"
+        id="desc-${id}"
+        class="cell-input"
+        placeholder="Description..."
+        oninput="
+          document.getElementById('pdesc-${id}').textContent=this.value;
+        "
+      >
+
+      <span
+        class="print-val"
+        id="pdesc-${id}"
+        style="display:none"
+      ></span>
+
+    </td>
+
+    <td>
+
+      <input
+        type="number"
+        step="0.01"
+        value="0"
+        id="pu-${id}"
+        class="cell-input pu-input"
+        oninput="calcLine(${id})"
+      >
+
+      <span
+        class="print-val"
+        id="ppu-${id}"
+        style="display:none"
+      ></span>
+
+    </td>
+
+    <td id="total-line-${id}">
+      0,00 MAD
+    </td>
+
+  `;
+
+  const removeTd = document.createElement('td');
+
+  removeTd.classList.add('no-print');
+
+  removeTd.style.border = 'none';
+
+  removeTd.innerHTML = `
+    <button
+      class="btn-remove-row"
+      onclick="removeLine(${id})"
+    >
+      ✕
+    </button>
+  `;
+
+  tr.appendChild(removeTd);
+
+  tbody.appendChild(tr);
+
+  updateTotals();
+}
+
+/* ================= REMOVE ================= */
+
+function removeLine(id){
+
+  lines = lines.filter(l => l.id !== id);
+
+  document.getElementById('line-' + id)?.remove();
+
+  updateTotals();
+}
+
+/* ================= CALC ================= */
+
+function calcLine(id){
+
+  const qty =
+    parseFloat(
+      document.getElementById('qty-' + id).value
+    ) || 0;
+
+  const pu =
+    parseFloat(
+      document.getElementById('pu-' + id).value
+    ) || 0;
+
+  const total = qty * pu;
+
+  document.getElementById('total-line-' + id)
+    .textContent =
+      formatMAD(total) + ' MAD';
+
+  document.getElementById('pqty-' + id)
+    .textContent = qty;
+
+  document.getElementById('ppu-' + id)
+    .textContent =
+      formatMAD(pu) + ' MAD';
+
+  updateTotals();
+}
+
+/* ================= TOTALS ================= */
+
+function updateTotals(){
+
+  let sous = 0;
+
+  lines.forEach(l => {
+
+    const qty =
+      parseFloat(
+        document.getElementById('qty-' + l.id)?.value
+      ) || 0;
+
+    const pu =
+      parseFloat(
+        document.getElementById('pu-' + l.id)?.value
+      ) || 0;
+
+    sous += qty * pu;
+  });
+
+  const tvaPct =
+    parseFloat(
+      document.getElementById('inp-tva').value
+    ) || 0;
+
+  const tva = sous * tvaPct / 100;
+
+  const total = sous + tva;
+
+  document.getElementById('dv-sous-total')
+    .textContent =
+      formatMAD(sous) + ' MAD';
+
+  document.getElementById('dv-tva-val')
+    .textContent =
+      formatMAD(tva) + ' MAD';
+
+  document.getElementById('dv-total')
+    .textContent =
+      formatMAD(total) + ' MAD';
+
+  document.getElementById('dv-tva-pct')
+    .textContent = tvaPct;
+}
+
+/* ================= UPDATE ================= */
+
+function updateDevis(){
+
+  document.getElementById('dv-num')
+    .textContent =
+      document.getElementById('inp-num').value;
+
+  document.getElementById('dv-ref')
+    .textContent =
+      document.getElementById('inp-ref').value;
+
+  document.getElementById('dv-client')
+    .textContent =
+      document.getElementById('inp-client').value;
+
+  document.getElementById('dv-expedition')
+    .textContent =
+      document.getElementById('inp-expedition').value;
+
+  document.getElementById('dv-paiement')
+    .textContent =
+      document.getElementById('inp-paiement').value;
+
+  const d =
+    document.getElementById('inp-date').value;
+
+  if(d){
+
+    const [y,m,j] = d.split('-');
+
+    document.getElementById('dv-date')
+      .textContent =
+        `${j}/${m}/${y}`;
+  }
+
+  updateTotals();
+}
+
+</script>
+
+</body>
+</html>

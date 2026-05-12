@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Assistant IA Admin — CEDRATEC Trading</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --ced-dark:   #0d1b2a;
+  --ced-navy:   #12263f;
+  --ced-panel:  #192d45;
+  --ced-border: #1e3a57;
+  --ced-cyan:   #00bfff;
+  --ced-cyan2:  #55c4e9;
+  --ced-text:   #dce8f0;
+  --ced-muted:  #7a9ab5;
+  --ced-card:   #152233;
+  --ced-admin:  #ff6b6b;
+  --ced-admin2: #ff8787;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--ced-dark); color: var(--ced-text); display: flex; flex-direction: column; height: 100vh; }
+
+/* Admin Header */
+.ced-admin-topbar { background: linear-gradient(90deg, var(--ced-navy) 0%, #1a2f47 100%); border-bottom: 2px solid var(--ced-admin); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; }
+.ced-admin-logo { display: flex; align-items: center; gap: 12px; }
+.ced-admin-logo-icon { width: 44px; height: 44px; background: rgba(255,107,107,0.15); border: 2px solid var(--ced-admin); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--ced-admin); font-size: 20px; }
+.ced-admin-logo-text .brand { font-size: 18px; font-weight: 800; color: white; letter-spacing: 0.5px; }
+.ced-admin-logo-text .brand span { color: var(--ced-admin); }
+.ced-admin-logo-text .sub { font-size: 12px; color: var(--ced-muted); margin-top: 1px; }
+.ced-admin-right { display: flex; align-items: center; gap: 12px; }
+.btn-history-toggle { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.btn-history-toggle:hover { background: rgba(255,107,107,0.3); border-color: var(--ced-admin); }
+.ced-admin-badge { background: var(--ced-admin); color: white; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+
+/* Admin Tools Panel */
+.ced-admin-tools { background: var(--ced-panel); border-bottom: 1px solid var(--ced-border); padding: 12px 20px; }
+.ced-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.ced-tool-btn { background: rgba(255,255,255,0.03); border: 1px solid var(--ced-border); color: var(--ced-text); padding: 12px 16px; border-radius: 8px; cursor: pointer; font-size: 14px; transition: all 0.2s; display: flex; align-items: center; gap: 10px; }
+.ced-tool-btn:hover { background: rgba(0,191,255,0.1); border-color: var(--ced-cyan); color: var(--ced-cyan); }
+.ced-tool-btn.active { background: rgba(255,107,107,0.15); border-color: var(--ced-admin); color: var(--ced-admin); }
+.ced-tool-btn i { font-size: 16px; }
+
+/* Chat Area */
+.ced-chat-container { flex: 1; display: flex; flex-direction: row; overflow: hidden; }
+.ced-status-bar { background: var(--ced-navy); border-bottom: 1px solid var(--ced-border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+
+/* History Panel */
+.ced-history-panel { background: var(--ced-panel); border-right: 1px solid var(--ced-border); width: 300px; min-width: 300px; display: flex; flex-direction: column; overflow: hidden; }
+.ced-history-header { padding: 18px; border-bottom: 1px solid var(--ced-border); display: flex; align-items: center; justify-content: space-between; }
+.ced-history-title { font-size: 15px; font-weight: 600; color: var(--ced-text); }
+.btn-new-chat { background: var(--ced-admin); color: white; border: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.btn-new-chat:hover { background: var(--ced-admin2); }
+.ced-history-list { flex: 1; overflow-y: auto; padding: 12px; }
+.ced-history-item { background: rgba(255,255,255,0.03); border: 1px solid var(--ced-border); border-radius: 10px; padding: 14px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s; }
+.ced-history-item:hover { background: rgba(0,191,255,0.1); border-color: var(--ced-cyan); }
+.ced-history-item.active { background: rgba(255,107,107,0.15); border-color: var(--ced-admin); }
+.btn-delete-history { 
+  background: transparent; 
+  border: none; 
+  color: var(--ced-muted); 
+  padding: 6px 8px; 
+  cursor: pointer; 
+  border-radius: 6px;
+  font-size: 14px;
+  opacity: 0.6;
+  transition: all 0.2s;
+}
+.btn-delete-history:hover { 
+  color: var(--ced-admin); 
+  background: rgba(255,107,107,0.1);
+  opacity: 1;
+}
+.ced-history-item:hover .btn-delete-history { opacity: 1; }
+.ced-history-date { font-size: 12px; color: var(--ced-muted); margin-bottom: 6px; }
+.ced-history-preview { font-size: 14px; color: var(--ced-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ced-main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.ced-status { display: flex; align-items: center; gap: 6px; color: #4caf50; }
+.ced-status-dot { width: 8px; height: 8px; background: #4caf50; border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.45} }
+.ced-actions { display: flex; gap: 8px; }
+.btn-clear, .btn-export { background: rgba(255,255,255,0.05); border: 1px solid var(--ced-border); color: var(--ced-muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; transition: all 0.2s; }
+.btn-clear:hover, .btn-export:hover { border-color: var(--ced-cyan); color: var(--ced-cyan); }
+
+/* Messages */
+.messages { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 20px; background: var(--ced-dark); }
+.messages::-webkit-scrollbar { width: 4px; }
+.messages::-webkit-scrollbar-thumb { background: var(--ced-border); border-radius: 2px; }
+.message { display: flex; flex-direction: column; max-width: 85%; }
+.message.user { align-self: flex-end; align-items: flex-end; }
+.message.bot  { align-self: flex-start; align-items: flex-start; }
+.msg-label { font-size: 13px; color: var(--ced-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.msg-label i { color: var(--ced-cyan); }
+.msg-bubble { padding: 16px 20px; border-radius: 16px; font-size: 15px; line-height: 1.7; }
+.message.user .msg-bubble { background: linear-gradient(135deg, var(--ced-admin) 0%, #ff5252 100%); color: #fff; border-bottom-right-radius: 6px; font-weight: 500; }
+.message.bot .msg-bubble { background: var(--ced-panel); border: 1px solid var(--ced-border); border-bottom-left-radius: 6px; color: var(--ced-text); }
+.message.bot .msg-bubble strong { color: var(--ced-cyan); }
+.message.bot .msg-bubble .admin-action { color: var(--ced-admin); font-weight: 600; }
+
+/* Rich content styling */
+.msg-bubble table { 
+  border-collapse: collapse; 
+  width: 100%; 
+  margin: 5px 0; 
+  font-size: 13px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.msg-bubble th { 
+  background: var(--ced-cyan); 
+  color: var(--ced-dark); 
+  padding: 6px 8px; 
+  text-align: left; 
+  font-weight: 600;
+}
+.msg-bubble td { 
+  padding: 6px 8px; 
+  border-bottom: 1px solid var(--ced-border);
+}
+.msg-bubble tr:hover { background: rgba(255,255,255,0.03); }
+.msg-bubble ul, .msg-bubble ol { 
+  margin: 8px 0; 
+  padding-left: 20px; 
+}
+.msg-bubble li { margin: 4px 0; }
+.msg-bubble h4 { 
+  color: var(--ced-cyan); 
+  margin: 12px 0 8px 0; 
+  font-size: 14px;
+}
+
+/* Dashboard and Charts */
+.dashboard-container {
+  background: var(--ced-panel);
+  border: 1px solid var(--ced-border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+.dashboard-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ced-cyan);
+  margin-bottom: 15px;
+  text-align: center;
+}
+.chart-container {
+  position: relative;
+  height: 300px;
+  margin: 15px 0;
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  padding: 15px;
+}
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin: 15px 0;
+}
+.kpi-card {
+  background: linear-gradient(135deg, rgba(26,143,200,0.2) 0%, rgba(0,191,255,0.1) 100%);
+  border: 1px solid var(--ced-cyan);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+}
+.kpi-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--ced-cyan);
+}
+.kpi-label {
+  font-size: 12px;
+  color: var(--ced-muted);
+  margin-top: 5px;
+}
+.kpi-trend-up { color: #4caf50; }
+.kpi-trend-down { color: #ff6b6b; }
+.msg-bubble div[style*="background:#f5f5f5"] { 
+  background: rgba(26, 143, 200, 0.1) !important; 
+  border-left-color: var(--ced-cyan) !important;
+}
+.msg-bubble span[style*="color:#4caf50"] { color: #4caf50 !important; }
+.msg-bubble span[style*="color:#ff6b6b"] { color: #ff6b6b !important; }
+.msg-bubble span[style*="color:#00bfff"] { color: var(--ced-cyan) !important; }
+.msg-bubble span[style*="color:#ffa726"] { color: #ffa726 !important; }
+.msg-bubble span[style*="color:#9c27b0"] { color: #9c27b0 !important; }
+.msg-image-preview { max-width: 200px; border-radius: 10px; margin-bottom: 6px; border: 2px solid var(--ced-border); }
+
+/* Input Area */
+.ced-input-area { background: var(--ced-navy); border-top: 1px solid var(--ced-border); padding: 20px 24px; }
+.ced-input-wrapper { display: flex; gap: 12px; align-items: flex-end; }
+.ced-input-container { flex: 1; position: relative; }
+.ced-input { width: 100%; background: var(--ced-panel); border: 1px solid var(--ced-border); color: var(--ced-text); padding: 16px 20px; border-radius: 16px; font-size: 16px; resize: none; min-height: 52px; max-height: 150px; outline: none; }
+.ced-input:focus { border-color: var(--ced-cyan); }
+.ced-input-actions { display: flex; gap: 8px; }
+.btn-image, .btn-mic, .btn-send { width: 52px; height: 52px; border: none; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; transition: all 0.2s; }
+.btn-image { background: rgba(255,255,255,0.05); color: var(--ced-muted); border: 1px solid var(--ced-border); }
+.btn-image:hover { background: rgba(0,191,255,0.1); border-color: var(--ced-cyan); color: var(--ced-cyan); }
+.btn-mic { background: rgba(255,255,255,0.05); color: var(--ced-muted); border: 1px solid var(--ced-border); }
+.btn-mic:hover { background: rgba(255,107,107,0.1); border-color: var(--ced-admin); color: var(--ced-admin); }
+.btn-mic.recording { background: var(--ced-admin); color: white; animation: pulse 1.5s infinite; }
+.btn-send { background: linear-gradient(135deg, var(--ced-admin) 0%, #ff5252 100%); color: white; }
+.btn-send:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,107,107,0.3); }
+.btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-stop { 
+  background: linear-gradient(135deg, #ff6b6b 0%, #dc3545 100%); 
+  color: white; 
+  width: 52px; 
+  height: 52px; 
+  border: none; 
+  border-radius: 12px; 
+  cursor: pointer; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  font-size: 18px; 
+  transition: all 0.2s;
+  animation: pulse 1s infinite;
+}
+.btn-stop:hover { 
+  transform: translateY(-1px); 
+  box-shadow: 0 4px 12px rgba(220,53,69,0.4); 
+}
+
+/* Quick Actions */
+.ced-quick-actions { background: var(--ced-panel); border: 1px solid var(--ced-border); border-radius: 10px; padding: 12px; margin-bottom: 16px; }
+.ced-quick-title { font-size: 13px; color: var(--ced-muted); margin-bottom: 8px; font-weight: 600; }
+.ced-quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.ced-quick-btn { background: rgba(255,255,255,0.03); border: 1px solid var(--ced-border); color: var(--ced-text); padding: 10px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; transition: all 0.2s; text-align: center; }
+.ced-quick-btn:hover { background: rgba(0,191,255,0.1); border-color: var(--ced-cyan); color: var(--ced-cyan); }
+
+/* Typing indicator */
+.typing-indicator { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--ced-panel); border: 1px solid var(--ced-border); border-radius: 14px; border-bottom-left-radius: 4px; color: var(--ced-muted); font-size: 13px; }
+.typing-dots { display: flex; gap: 4px; }
+.typing-dot { width: 6px; height: 6px; background: var(--ced-cyan); border-radius: 50%; animation: typing 1.4s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing { 0%,60%,100%{transform: translateY(0)} 30%{transform: translateY(-8px)} }
+
+/* Product cards */
+.product-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 12px; }
+.product-card { background: var(--ced-card); border: 1px solid var(--ced-border); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s; }
+.product-card:hover { border-color: var(--ced-cyan); transform: translateY(-2px); }
+.product-card img { width: 100%; height: 120px; object-fit: contain; border-radius: 6px; background: var(--ced-panel); margin-bottom: 8px; }
+.product-card h4 { font-size: 13px; color: var(--ced-text); margin-bottom: 4px; font-weight: 600; }
+.product-card p { font-size: 11px; color: var(--ced-muted); margin-bottom: 6px; }
+.product-card .price { color: var(--ced-admin); font-weight: 700; font-size: 14px; }
+.product-card .actions { display: flex; gap: 6px; margin-top: 8px; }
+.product-card .btn-sm { padding: 4px 8px; border-radius: 4px; font-size: 10px; border: none; cursor: pointer; }
+.product-card .btn-edit { background: var(--ced-cyan); color: white; }
+.product-card .btn-delete { background: var(--ced-admin); color: white; }
+
+/* Mobile responsive */
+@media(max-width:768px) {
+  .ced-tools-grid { grid-template-columns: repeat(2, 1fr); }
+  .ced-quick-grid { grid-template-columns: 1fr; }
+  .ced-admin-topbar { padding: 12px 15px; }
+  .ced-admin-right { gap: 8px; }
+  .ced-input-area { padding: 16px; }
+  .messages { padding: 16px; }
+  .ced-history-panel { width: 240px; min-width: 240px; }
+}
+
+@media(max-width:600px) {
+  .ced-history-panel { 
+    position: absolute; 
+    left: 0; 
+    top: 0; 
+    bottom: 0; 
+    z-index: 100;
+    transform: translateX(-100%);
+    transition: transform 0.3s;
+  }
+  .ced-history-panel.open { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ADMIN TOPBAR -->
+<div class="ced-admin-topbar">
+  <div class="ced-admin-logo">
+    <div class="ced-admin-logo-icon">
+      <i class="fas fa-shield-alt"></i>
+    </div>
+    <div class="ced-admin-logo-text">
+      <div class="brand">CEDRA<span>TEC</span> <small style="font-weight:400;font-size:0.6rem;opacity:0.7">ADMIN</small></div>
+      <div class="sub">Assistant IA Administration</div>
+    </div>
+  </div>
+  <div class="ced-admin-right">
+    <button class="btn-history-toggle" onclick="toggleHistory()" title="Historique">
+      <i class="fas fa-history"></i>
+    </button>
+    <div class="ced-admin-badge">
+      <i class="fas fa-lock"></i>
+      <span>Mode Administrateur</span>
+    </div>
+    <a href="admin.html" style="color:rgba(255,255,255,0.7);font-size:0.85rem;text-decoration:none">
+      <i class="fas fa-tachometer-alt mr-1"></i>Retour Admin
+    </a>
+  </div>
+</div>
+
+<!-- ADMIN TOOLS PANEL -->
+<div class="ced-admin-tools">
+  <div class="ced-tools-grid">
+    <button class="ced-tool-btn" onclick="setTool('inventory')">
+      <i class="fas fa-boxes"></i>
+      <span>Gestion Stock</span>
+    </button>
+    <button class="ced-tool-btn" onclick="setTool('pricing')">
+      <i class="fas fa-tag"></i>
+      <span>Prix & Tarifs</span>
+    </button>
+    <button class="ced-tool-btn" onclick="setTool('catalog')">
+      <i class="fas fa-book"></i>
+      <span>Catalogue</span>
+    </button>
+    <button class="ced-tool-btn" onclick="setTool('orders')">
+      <i class="fas fa-shopping-cart"></i>
+      <span>Commandes</span>
+    </button>
+    <button class="ced-tool-btn" onclick="setTool('customers')">
+      <i class="fas fa-users"></i>
+      <span>Clients B2B</span>
+    </button>
+    <button class="ced-tool-btn" onclick="setTool('reports')">
+      <i class="fas fa-chart-line"></i>
+      <span>Rapports</span>
+    </button>
+    <button class="ced-tool-btn" onclick="setTool('support')">
+      <i class="fas fa-headset"></i>
+      <span>Support Tech</span>
+    </button>
+    <button class="ced-tool-btn" onclick="setTool('general')">
+      <i class="fas fa-cog"></i>
+      <span>Général</span>
+    </button>
+  </div>
+</div>
+
+<!-- CHAT CONTAINER -->
+<div class="ced-chat-container">
+  <!-- HISTORY PANEL -->
+  <div class="ced-history-panel" id="historyPanel">
+    <div class="ced-history-header">
+      <span class="ced-history-title"><i class="fas fa-history mr-2"></i>Historique</span>
+      <button class="btn-new-chat" onclick="startNewChat()">
+        <i class="fas fa-plus"></i> Nouveau
+      </button>
+    </div>
+    <div class="ced-history-list" id="historyList">
+      <!-- Historique chargé dynamiquement -->
+    </div>
+  </div>
+  
+  <!-- MAIN CHAT AREA -->
+  <div class="ced-main-area">
+  <!-- STATUS BAR -->
+  <div class="ced-status-bar">
+    <div class="ced-status">
+      <div class="ced-status-dot"></div>
+      <span>IA Admin Connectée</span>
+    </div>
+    <div class="ced-actions">
+      <button class="btn-export" onclick="exportChat()">
+        <i class="fas fa-download mr-1"></i>Exporter
+      </button>
+      <button class="btn-clear" onclick="clearChat()">
+        <i class="fas fa-trash mr-1"></i>Vider
+      </button>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="messages" id="messages">
+    <div class="message bot">
+      <div class="msg-label">
+        <i class="fas fa-robot" style="color:var(--ced-admin)"></i>
+        Assistant IA Admin
+      </div>
+      <div class="msg-bubble">
+        <strong>Bonjour Administrateur CEDRATEC !</strong><br><br>
+        Je suis votre assistant IA spécialisé pour la gestion administrative. Je peux vous aider avec :<br><br>
+        • <span class="admin-action">Gestion des stocks</span> et inventaire<br>
+        • <span class="admin-action">Analyse des prix</span> et concurrence<br>
+        • <span class="admin-action">Mise à jour catalogue</span> et produits<br>
+        • <span class="admin-action">Traitement commandes</span> et devis<br>
+        • <span class="admin-action">Support client B2B</span> avancé<br>
+        • <span class="admin-action">Rapports et statistiques</span><br><br>
+        Sélectionnez un outil ci-dessus ou posez votre question directement.
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT AREA -->
+  <div class="ced-input-area">
+    <!-- QUICK ACTIONS -->
+    <div class="ced-quick-actions">
+      <div class="ced-quick-title">ACTIONS RAPIDES</div>
+      <div class="ced-quick-grid">
+        <button class="ced-quick-btn" onclick="quickAction('stock')">
+          <i class="fas fa-search"></i> Vérifier Stock
+        </button>
+        <button class="ced-quick-btn" onclick="quickAction('prices')">
+          <i class="fas fa-chart-bar"></i> Analyse Prix
+        </button>
+        <button class="ced-quick-btn" onclick="quickAction('orders')">
+          <i class="fas fa-list"></i> Commandes du Jour
+        </button>
+        <button class="ced-quick-btn" onclick="quickAction('products')">
+          <i class="fas fa-plus"></i> Ajouter Produit
+        </button>
+      </div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="ced-input-wrapper">
+      <div class="ced-input-container">
+        <textarea 
+          id="user-input" 
+          class="ced-input" 
+          placeholder="Demandez-moi n'importe quoi sur la gestion CEDRATEC..."
+          rows="1"
+          onkeydown="handleKeyDown(event)"
+          oninput="autoResize(this)"></textarea>
+      </div>
+      <div class="ced-input-actions">
+        <button class="btn-image" onclick="document.getElementById('image-input').click()" title="Analyser une image">
+          <i class="fas fa-image"></i>
+        </button>
+        <button class="btn-mic" id="mic-btn" onclick="toggleVoice()" title="Reconnaissance vocale">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button class="btn-send" id="send-btn" onclick="sendMessage()" title="Envoyer">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+        <button class="btn-stop" id="stop-btn" onclick="stopGeneration()" title="Arrêter la génération" style="display:none">
+          <i class="fas fa-stop"></i>
+        </button>
+      </div>
+    </div>
+    <input type="file" id="image-input" accept="image/*" style="display:none" onchange="handleImageSelect(event)">
+  </div>
+</div>
+</div>
+
+<script>
+// API Configuration
+const API_BASE = (() => {
+  if (window.location.protocol === 'file:') return 'http://127.0.0.1:5000';
+  const proto = window.location.protocol;
+  const host = window.location.hostname;
+  const p = window.location.port;
+  if (p && p !== '5000') return proto + '//' + host + ':5000';
+  if (!p && (host === 'localhost' || host === '127.0.0.1'))
+    return proto + '//' + host + ':5000';
+  return '';
+})();
+
+// State
+let messages = [];
+let selectedImageBase64 = null;
+let currentTool = 'general';
+let voiceRecognition = null;
+let voiceListen = false;
+let currentChatId = null;
+let abortController = null;
+const STORAGE_KEY = 'cedratec_admin_chat_history';
+
+// Historique Functions
+function toggleHistory() {
+  document.getElementById('historyPanel').classList.toggle('open');
+}
+
+function loadChatHistory() {
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  renderHistoryList(history);
+  
+  // Charger la dernière conversation ou en créer une nouvelle
+  if (history.length > 0) {
+    loadChat(history[0].id);
+  } else {
+    startNewChat();
+  }
+}
+
+function renderHistoryList(history) {
+  const listDiv = document.getElementById('historyList');
+  if (history.length === 0) {
+    listDiv.innerHTML = '<div style="text-align:center;color:var(--ced-muted);padding:20px;font-size:12px;">Aucune conversation</div>';
+    return;
+  }
+  
+  listDiv.innerHTML = history.map(chat => {
+    const date = new Date(chat.date);
+    const dateStr = date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+    const preview = chat.messages.find(m => m.role === 'user')?.content.substring(0, 30) || 'Nouvelle conversation';
+    const isActive = chat.id === currentChatId;
+    
+    return `
+      <div class="ced-history-item ${isActive ? 'active' : ''}" data-chat-id="${chat.id}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="flex:1;cursor:pointer" onclick="loadChat('${chat.id}')">
+            <div class="ced-history-date">${dateStr}</div>
+            <div class="ced-history-preview">${preview}${preview.length >= 30 ? '...' : ''}</div>
+          </div>
+          <button class="btn-delete-history" onclick="deleteChat('${chat.id}', event)" title="Supprimer">
+            <i class="fas fa-trash-alt"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function deleteChat(chatId, event) {
+  event.stopPropagation();
+  if (!confirm('Supprimer cette conversation de l\'historique ?')) return;
+  
+  let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  history = history.filter(h => h.id !== chatId);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  
+  // Si c'est la conversation active, en creer une nouvelle
+  if (chatId === currentChatId) {
+    startNewChat();
+  } else {
+    renderHistoryList(history);
+  }
+}
+
+function saveCurrentChat() {
+  if (!currentChatId || messages.length === 0) return;
+  
+  let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const existingIndex = history.findIndex(h => h.id === currentChatId);
+  
+  const chatData = {
+    id: currentChatId,
+    date: new Date().toISOString(),
+    messages: messages,
+    tool: currentTool
+  };
+  
+  if (existingIndex >= 0) {
+    history[existingIndex] = chatData;
+  } else {
+    history.unshift(chatData);
+  }
+  
+  // Garder seulement les 50 dernières conversations
+  history = history.slice(0, 50);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+  renderHistoryList(history);
+}
+
+function loadChat(chatId) {
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const chat = history.find(h => h.id === chatId);
+  
+  if (chat) {
+    currentChatId = chat.id;
+    messages = chat.messages || [];
+    currentTool = chat.tool || 'general';
+    
+    // Afficher les messages
+    const messagesDiv = document.getElementById('messages');
+    messagesDiv.innerHTML = '';
+    
+    // Message de bienvenue si premier chargement
+    if (messages.length === 0) {
+      showWelcomeMessage();
+    } else {
+      messages.forEach(m => {
+        if (m.role !== 'system') {
+          addMessage(m.role, m.content, m.image, false, false);
+        }
+      });
+    }
+    
+    renderHistoryList(history);
+  }
+}
+
+function startNewChat() {
+  currentChatId = 'chat_' + Date.now();
+  messages = [];
+  currentTool = 'general';
+  
+  const messagesDiv = document.getElementById('messages');
+  messagesDiv.innerHTML = '';
+  showWelcomeMessage();
+  
+  // Sauvegarder immédiatement
+  saveCurrentChat();
+  
+  // Mettre à jour l'affichage
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  renderHistoryList(history);
+}
+
+function showWelcomeMessage() {
+  const welcomeHtml = `
+    <div class="message bot">
+      <div class="msg-label">
+        <i class="fas fa-robot" style="color:var(--ced-admin)"></i>
+        Assistant IA Admin
+      </div>
+      <div class="msg-bubble">
+        <strong>Bonjour Administrateur CEDRATEC !</strong><br><br>
+        Je suis votre assistant IA specialise pour la gestion administrative. Je peux vous aider avec :<br><br>
+        • <span class="admin-action">Gestion des stocks</span> et inventaire<br>
+        • <span class="admin-action">Analyse des prix</span> et concurrence<br>
+        • <span class="admin-action">Mise a jour catalogue</span> et produits<br>
+        • <span class="admin-action">Traitement commandes</span> et devis<br>
+        • <span class="admin-action">Support client B2B</span> avance<br>
+        • <span class="admin-action">Rapports et statistiques</span><br><br>
+        Selectionnez un outil ci-dessus ou posez votre question directement.
+      </div>
+    </div>
+  `;
+  document.getElementById('messages').innerHTML = welcomeHtml;
+}
+
+// Tool Management
+function setTool(tool) {
+  currentTool = tool;
+  document.querySelectorAll('.ced-tool-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.closest('.ced-tool-btn').classList.add('active');
+  
+  const toolMessages = {
+    'inventory': 'Mode Gestion Stock activé. Je peux vous aider avec les niveaux de stock, réapprovisionnement, et inventaire.',
+    'pricing': 'Mode Prix & Tarifs activé. Je peux analyser les prix, comparer avec le marché, et suggérer des ajustements.',
+    'catalog': 'Mode Catalogue activé. Je peux ajouter/modifier/supprimer des produits et mettre à jour les descriptions.',
+    'orders': 'Mode Commandes activé. Je peux traiter les commandes, générer des devis et suivre les expéditions.',
+    'customers': 'Mode Clients B2B activé. Je peux gérer les comptes clients, historiques et préférences.',
+    'reports': 'Mode Rapports activé. Je peux générer des rapports de ventes, statistiques et analyses.',
+    'support': 'Mode Support Tech activé. Je peux aider avec les problèmes techniques et FAQ.',
+    'general': 'Mode Général activé. Je peux répondre à toutes vos questions administratives.'
+  };
+  
+  addMessage('bot', toolMessages[tool] || 'Mode changé.');
+}
+
+// Quick Actions
+function quickAction(action) {
+  const actionMessages = {
+    'stock': 'Vérifiez les niveaux de stock actuels et produits à réapprovisionner.',
+    'prices': 'Analysez les prix des produits par rapport à la concurrence et marges.',
+    'orders': 'Affichez toutes les commandes reçues aujourd\'hui et leur statut.',
+    'products': 'Ajoutez un nouveau produit au catalogue avec toutes ses caractéristiques.'
+  };
+  
+  document.getElementById('user-input').value = actionMessages[action];
+  autoResize(document.getElementById('user-input'));
+}
+
+// Chat Functions
+function addMessage(role, content, image = null, streaming = false, save = true) {
+  const messagesDiv = document.getElementById('messages');
+  const messageId = 'msg-' + Date.now();
+  
+  // Pour les messages bot non-streaming, on interprete le HTML
+  const bubbleContent = streaming 
+    ? '...' 
+    : (role === 'bot' ? content : content.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+  
+  const messageHtml = `
+    <div class="message ${role}" id="${messageId}">
+      <div class="msg-label">
+        <i class="fas fa-${role === 'user' ? 'user' : 'robot'}" style="color:${role === 'user' ? 'var(--ced-cyan)' : 'var(--ced-admin)'}"></i>
+        ${role === 'user' ? 'Vous' : 'Assistant IA Admin'}
+      </div>
+      <div class="msg-bubble">${bubbleContent}</div>
+      ${image ? `<img src="${image}" class="msg-image-preview" alt="Preview">` : ''}
+    </div>
+  `;
+  
+  messagesDiv.insertAdjacentHTML('beforeend', messageHtml);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  
+  if (save && role === 'user') {
+    messages.push({ role: 'user', content, image });
+    saveCurrentChat();
+  }
+  
+  return messageId;
+}
+
+function updateBubble(messageId, content) {
+  const bubble = document.querySelector(`#${messageId} .msg-bubble`);
+  if (bubble) {
+    // Ne pas echapper le HTML pour permettre le formatage riche
+    bubble.innerHTML = content;
+  }
+}
+
+function showTyping() {
+  const messagesDiv = document.getElementById('messages');
+  const typingId = 'typing-' + Date.now();
+  
+  const typingHtml = `
+    <div class="message bot" id="${typingId}">
+      <div class="typing-indicator">
+        <i class="fas fa-robot" style="color:var(--ced-admin);margin-right:8px"></i>
+        <span>L'IA Admin réfléchit</span>
+        <div class="typing-dots">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+    </div>
+  `;
+  
+  messagesDiv.insertAdjacentHTML('beforeend', typingHtml);
+  messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  return typingId;
+}
+
+function removeTyping(typingId) {
+  const element = document.getElementById(typingId);
+  if (element) element.remove();
+}
+
+function clearChat() {
+  if (confirm('Vider toute la conversation ?')) {
+    // Supprimer du localStorage
+    let history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    history = history.filter(h => h.id !== currentChatId);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    
+    // Nouvelle conversation
+    startNewChat();
+  }
+}
+
+function exportChat() {
+  const chatContent = messages.map(m => `${m.role === 'user' ? 'Admin' : 'IA Admin'}: ${m.content}`).join('\n\n');
+  const blob = new Blob([chatContent], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `cedratec-admin-ia-${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Input Functions
+function autoResize(textarea) {
+  textarea.style.height = 'auto';
+  textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+}
+
+function handleKeyDown(event) {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+function handleImageSelect(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      selectedImageBase64 = e.target.result.split(',')[1];
+      addMessage('user', `Image sélectionnée : ${file.name}`, `data:image/jpeg;base64,${selectedImageBase64}`);
+    };
+    reader.readAsDataURL(file);
+  }
+  event.target.value = '';
+}
+
+function removeImage() {
+  selectedImageBase64 = null;
+}
+
+// Voice Recognition
+function toggleVoice() {
+  if (!voiceRecognition) {
+    if ('webkitSpeechRecognition' in window) {
+      voiceRecognition = new webkitSpeechRecognition();
+      voiceRecognition.continuous = false;
+      voiceRecognition.interimResults = false;
+      voiceRecognition.lang = 'fr-FR';
+      
+      voiceRecognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        document.getElementById('user-input').value = transcript;
+        autoResize(document.getElementById('user-input'));
+        stopVoice();
+        sendMessage();
+      };
+      
+      voiceRecognition.onerror = function(event) {
+        console.error('Voice recognition error:', event.error);
+        stopVoice();
+      };
+      
+      voiceRecognition.onend = stopVoice;
+    } else {
+      alert('Reconnaissance vocale non supportée par votre navigateur');
+      return;
+    }
+  }
+  
+  if (voiceListen) {
+    stopVoice();
+  } else {
+    startVoice();
+  }
+}
+
+function startVoice() {
+  voiceListen = true;
+  voiceRecognition.start();
+  document.getElementById('mic-btn').classList.add('recording');
+  document.getElementById('mic-btn').innerHTML = '<i class="fas fa-stop"></i>';
+}
+
+function stopVoice() {
+  voiceListen = false;
+  if (voiceRecognition) {
+    voiceRecognition.stop();
+  }
+  document.getElementById('mic-btn').classList.remove('recording');
+  document.getElementById('mic-btn').innerHTML = '<i class="fas fa-microphone"></i>';
+}
+
+// API Functions
+function apiFetchInit(extra) {
+  const init = Object.assign({}, extra);
+  if (API_BASE && (API_BASE.indexOf('127.0.0.1') !== -1 || API_BASE.indexOf('localhost') !== -1)) {
+    try {
+      init.targetAddressSpace = 'loopback';
+    } catch (e) { }
+  }
+  return init;
+}
+
+function showStopButton() {
+  document.getElementById('send-btn').style.display = 'none';
+  document.getElementById('stop-btn').style.display = 'flex';
+}
+
+function hideStopButton() {
+  document.getElementById('send-btn').style.display = 'flex';
+  document.getElementById('stop-btn').style.display = 'none';
+  document.getElementById('send-btn').disabled = false;
+}
+
+function stopGeneration() {
+  if (abortController) {
+    abortController.abort();
+    abortController = null;
+  }
+  hideStopButton();
+}
+
+async function sendMessage() {
+  const input = document.getElementById('user-input');
+  const text = input.value.trim();
+  if (!text && !selectedImageBase64) return;
+
+  const userText = text || "Analyse cette image administrative.";
+  const imageToShow = selectedImageBase64 ? `data:image/jpeg;base64,${selectedImageBase64}` : null;
+  addMessage('user', userText, imageToShow);
+  messages.push({ role: 'user', content: userText });
+
+  input.value = '';
+  autoResize(input);
+  const imageB64 = selectedImageBase64;
+  removeImage();
+
+  document.getElementById('send-btn').disabled = true;
+  showStopButton();
+  const typingId = showTyping();
+  
+  // Creer un nouveau AbortController pour cette requete
+  abortController = new AbortController();
+
+  try {
+    const response = await fetch(API_BASE + '/chat-admin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ 
+        messages, 
+        image: imageB64,
+        tool: currentTool 
+      }),
+      signal: abortController.signal
+    });
+
+    removeTyping(typingId);
+
+    if (!response.ok) {
+      addMessage('bot', '<i class="fas fa-exclamation-triangle" style="color:#ff6b6b;margin-right:6px"></i>Erreur serveur ' + response.status + '. Verifiez que server.py est lance.');
+      hideStopButton();
+      return;
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let botText = '';
+    const bubbleId = addMessage('bot', '...', null, true);
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const chunk = decoder.decode(value);
+      for (const line of chunk.split('\n')) {
+        if (line.startsWith('data: ')) {
+          const data = line.slice(6).trim();
+          if (data === '[DONE]') continue;
+          try {
+            const json = JSON.parse(data);
+            const delta = json.choices?.[0]?.delta?.content || '';
+            if (delta) { 
+              botText += delta; 
+              updateBubble(bubbleId, botText.replace(/\n/g, '<br>')); 
+            }
+          } catch {}
+        }
+      }
+    }
+
+    if (botText) {
+      messages.push({ role: 'assistant', content: botText });
+      saveCurrentChat();
+    }
+
+  } catch (err) {
+    removeTyping(typingId);
+    if (err.name === 'AbortError') {
+      addMessage('bot', '<i class="fas fa-info-circle" style="color:#ffa726;margin-right:6px"></i>Generation arretee par l utilisateur.');
+    } else {
+      addMessage('bot', '<i class="fas fa-exclamation-triangle" style="color:#ff6b6b;margin-right:6px"></i>Erreur de connexion. Lancez <strong>python server.py</strong> dans le dossier du site.');
+    }
+  }
+
+  hideStopButton();
+  abortController = null;
+  
+  // Rendu des graphiques apres la fin de generation
+  setTimeout(renderCharts, 100);
+}
+
+// Chart Rendering Functions
+function renderCharts() {
+  const canvases = document.querySelectorAll('canvas[data-chart-type]');
+  canvases.forEach(canvas => {
+    if (canvas.chartInstance) return; // Deja initialise
+    
+    const type = canvas.getAttribute('data-chart-type');
+    const labels = JSON.parse(canvas.getAttribute('data-labels') || '[]');
+    const values = JSON.parse(canvas.getAttribute('data-values') || '[]');
+    const colors = JSON.parse(canvas.getAttribute('data-colors') || '[]');
+    const title = canvas.getAttribute('data-title') || '';
+    
+    if (!type || values.length === 0) return;
+    
+    // Couleurs par defaut si non fournies
+    const defaultColors = ['#00bfff', '#4caf50', '#ff6b6b', '#ffa726', '#9c27b0', '#1a8fc8'];
+    const chartColors = colors.length > 0 ? colors : defaultColors.slice(0, values.length);
+    
+    const ctx = canvas.getContext('2d');
+    
+    // Configuration Chart.js avec le theme sombre
+    const chartConfig = {
+      type: type,
+      data: {
+        labels: labels,
+        datasets: [{
+          label: title,
+          data: values,
+          backgroundColor: type === 'line' ? chartColors[0] + '40' : chartColors,
+          borderColor: type === 'line' ? chartColors[0] : chartColors,
+          borderWidth: 2,
+          fill: type === 'line',
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: type === 'pie' || type === 'doughnut',
+            labels: {
+              color: '#dce8f0',
+              font: { size: 12 }
+            }
+          },
+          title: {
+            display: true,
+            text: title,
+            color: '#00bfff',
+            font: { size: 14, weight: 'bold' }
+          }
+        },
+        scales: type === 'line' || type === 'bar' ? {
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#7a9ab5', font: { size: 11 } },
+            grid: { color: '#1e3a57' }
+          },
+          x: {
+            ticks: { color: '#7a9ab5', font: { size: 11 } },
+            grid: { color: '#1e3a57' }
+          }
+        } : {}
+      }
+    };
+    
+    try {
+      canvas.chartInstance = new Chart(ctx, chartConfig);
+    } catch (e) {
+      console.error('Erreur creation chart:', e);
+    }
+  });
+}
+
+// Observer pour rendre les graphiques dans les nouveaux messages
+const chartObserver = new MutationObserver((mutations) => {
+  mutations.forEach(mutation => {
+    if (mutation.type === 'childList') {
+      mutation.addedNodes.forEach(node => {
+        if (node.nodeType === 1) { // Element
+          const canvases = node.querySelectorAll?.('canvas[data-chart-type]') || [];
+          if (canvases.length > 0) {
+            setTimeout(renderCharts, 50);
+          }
+        }
+      });
+    }
+  });
+});
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+  // Set default tool
+  document.querySelector('.ced-tool-btn[onclick="setTool(\'general\')"]').classList.add('active');
+  
+  // Creer une nouvelle conversation a chaque ouverture
+  startNewChat();
+  
+  // Charger l'historique dans le panneau lateral (sans restaurer la conversation)
+  const history = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  renderHistoryList(history);
+  
+  // Observer les nouveaux messages pour rendre les graphiques
+  chartObserver.observe(document.getElementById('messages'), { childList: true, subtree: true });
+});
+</script>
+
+</body>
+</html>

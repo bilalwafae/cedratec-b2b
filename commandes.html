@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Mes Commandes — CEDRATEC B2B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="css/style.min.css" rel="stylesheet">
+  <link href="css/cedratec.css" rel="stylesheet">
+  <link href="css/chat-widget.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="cedratec-topbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row py-1">
+      <div class="col-lg-6 d-none d-lg-flex align-items-center"><i class="fas fa-box mr-2" style="color:#00bfff"></i><small>Gestion des Commandes — CEDRATEC B2B</small></div>
+      <div class="col-lg-6 text-lg-right d-flex align-items-center justify-content-end" style="gap:8px">
+        <div id="nav-login"><a href="auth.html" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem"><i class="fas fa-user-circle mr-1"></i>Connexion</a></div>
+        <div id="nav-user" style="display:none">
+          <div class="btn-group">
+            <button class="btn btn-sm dropdown-toggle" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem" data-toggle="dropdown"><i class="fas fa-user-circle mr-1"></i><span id="nav-user-name">Mon Compte</span></button>
+            <div class="dropdown-menu dropdown-menu-right">
+              <a class="dropdown-item" href="commandes.html"><i class="fas fa-box mr-2 text-primary"></i>Mes Commandes</a>
+              <a class="dropdown-item" href="devis.html"><i class="fas fa-file-invoice mr-2 text-primary"></i>Mes Devis</a>
+              <div id="admin-drop-item" style="display:none"><div class="dropdown-divider"></div><a class="dropdown-item" href="admin.html"><i class="fas fa-cog mr-2 text-warning"></i>Administration</a></div>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-danger" onclick="Auth.logout()"><i class="fas fa-sign-out-alt mr-2"></i>Déconnexion</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO BAR -->
+<div class="cedratec-logobar">
+  <div class="container-fluid px-xl-5">
+    <div class="row align-items-center py-2">
+      <div class="col-lg-4">
+        <a href="index.html" class="cedratec-logo">
+          <img src="img/cedratec-logo.png" alt="CEDRATEC" onerror="this.style.display='none'">
+          <div class="cedratec-logo-text">
+            <span class="logo-name">CEDRA<span>TEC</span></span>
+            <span class="logo-tagline">Trading B2B · Équipements Industriels</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <form class="cedratec-search-form" onsubmit="event.preventDefault();window.location.href='catalogue.html?search='+encodeURIComponent(this.querySelector('input').value)">
+          <div class="input-group"><input type="text" class="form-control" placeholder="Rechercher un produit..."><div class="input-group-append"><button class="btn-search" type="submit"><i class="fa fa-search"></i></button></div></div>
+        </form>
+      </div>
+      <div class="col-lg-4 d-none d-lg-block"><div class="cedratec-phone-box"><p>Service Commercial B2B</p><h5><i class="fas fa-phone-alt"></i>+212 5XX-XXXXXX</h5></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="cedratec-navbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row">
+      <div class="col-lg-3 d-none d-lg-block">
+        <a class="cedratec-cat-btn btn d-flex align-items-center justify-content-between w-100" data-toggle="collapse" href="#navbar-vertical"><span><i class="fa fa-bars mr-2"></i>Catégories</span><i class="fa fa-angle-down"></i></a>
+        <nav class="collapse position-absolute cedratec-cat-sidebar navbar navbar-vertical navbar-light align-items-start p-0 bg-white" id="navbar-vertical" style="width:calc(100% - 30px);z-index:999"><div class="navbar-nav w-100" id="cat-sidebar-nav"></div></nav>
+      </div>
+      <div class="col-lg-9">
+        <nav class="navbar navbar-expand-lg navbar-dark py-0 px-0" style="background:transparent">
+          <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
+          <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+            <div class="navbar-nav mr-auto py-0">
+              <a href="index.html" class="nav-item nav-link">Accueil</a>
+              <a href="catalogue.html" class="nav-item nav-link">Catalogue</a>
+              <a href="devis.html" class="nav-item nav-link">Devis</a>
+              <a href="commandes.html" class="nav-item nav-link active">Commandes</a>
+              <a href="contact.html" class="nav-item nav-link">Contact</a>
+                
+              <a href="admin.html" id="nav-admin" class="nav-item nav-link" style="display:none"><i class="fas fa-lock mr-1" style="color:#ffc107"></i>Admin</a>
+            </div>
+            <div class="navbar-nav ml-auto py-0 d-none d-lg-flex align-items-center" style="gap:6px">
+              <a href="devis.html" class="btn-devis-nav nav-link"><i class="fas fa-file-invoice-dollar mr-1"></i>Demander un Devis</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="cedratec-page-header">
+  <div class="container-fluid px-xl-5">
+    <h1><i class="fas fa-box mr-2"></i>Mes Commandes</h1>
+    <nav class="breadcrumb mt-2">
+      <a class="breadcrumb-item" href="index.html">Accueil</a>
+      <span class="breadcrumb-item active">Commandes</span>
+    </nav>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container-fluid px-xl-5 py-4">
+
+  <!-- Not logged in -->
+  <div id="not-logged" class="text-center py-5" style="display:none">
+    <i class="fas fa-lock fa-4x mb-4" style="color:var(--steel);opacity:0.4"></i>
+    <h4 style="color:var(--navy)">Accès Réservé aux Clients</h4>
+    <p style="color:var(--steel)">Connectez-vous pour accéder à vos commandes.</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:20px">
+      <a href="auth.html" class="btn btn-primary" style="border-radius:10px;padding:12px 28px"><i class="fas fa-sign-in-alt mr-2"></i>Se Connecter</a>
+      <a href="catalogue.html" class="btn btn-outline-primary" style="border-radius:10px;padding:12px 28px"><i class="fas fa-store mr-2"></i>Voir le Catalogue</a>
+    </div>
+  </div>
+
+  <!-- Logged in content -->
+  <div id="logged-content" style="display:none">
+    <div class="row">
+      <!-- Summary cards -->
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="admin-stat-card" style="border-left-color:var(--primary)">
+          <div class="stat-icon-wrap"><i class="fas fa-shopping-cart"></i></div>
+          <div><div class="stat-val" id="total-orders">0</div><div class="stat-lbl">Total Commandes</div></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="admin-stat-card" style="border-left-color:var(--warning)">
+          <div class="stat-icon-wrap" style="background:linear-gradient(135deg,#e67e00,#ffc107)"><i class="fas fa-clock"></i></div>
+          <div><div class="stat-val" id="pending-orders">0</div><div class="stat-lbl">En Attente</div></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="admin-stat-card" style="border-left-color:var(--success)">
+          <div class="stat-icon-wrap" style="background:linear-gradient(135deg,#1a8a3d,#28a745)"><i class="fas fa-check-circle"></i></div>
+          <div><div class="stat-val" id="confirmed-orders">0</div><div class="stat-lbl">Confirmées</div></div>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-3">
+        <div class="admin-stat-card" style="border-left-color:var(--cyan)">
+          <div class="stat-icon-wrap" style="background:linear-gradient(135deg,#0d5fa3,#00bfff)"><i class="fas fa-truck"></i></div>
+          <div><div class="stat-val" id="delivered-orders">0</div><div class="stat-lbl">Livrées</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="d-flex gap-3 mb-4" style="gap:12px">
+      <a href="catalogue.html" class="btn btn-primary" style="border-radius:10px"><i class="fas fa-plus mr-2"></i>Nouvelle Commande</a>
+      <a href="devis.html" class="btn btn-outline-primary" style="border-radius:10px"><i class="fas fa-file-invoice mr-2"></i>Demander un Devis</a>
+    </div>
+
+    <!-- Orders list -->
+    <div id="orders-empty" style="display:none" class="text-center py-5">
+      <i class="fas fa-shopping-bag fa-3x mb-3" style="color:var(--steel);opacity:0.4"></i>
+      <h5 style="color:var(--steel)">Aucune commande pour le moment</h5>
+      <a href="catalogue.html" class="btn btn-primary mt-3"><i class="fas fa-store mr-2"></i>Explorer le catalogue</a>
+    </div>
+    <div id="orders-list"></div>
+  </div>
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div class="modal fade" id="orderModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content" style="border-radius:16px;overflow:hidden">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-box mr-2"></i>Détail de la Commande</h5>
+        <button type="button" class="close" data-dismiss="modal" style="color:white">&times;</button>
+      </div>
+      <div class="modal-body" id="order-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-dismiss="modal" style="border-radius:8px">Fermer</button>
+        <a href="devis.html" class="btn btn-primary" style="border-radius:8px"><i class="fas fa-redo mr-1"></i>Demander un Devis</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="cedratec-footer" style="margin-top:40px">
+  <div class="container-fluid px-xl-5"><div class="row pt-2 pb-3"><div class="col-lg-4 mb-4"><h5>CEDRATEC TRADING</h5><p style="font-size:0.86rem">Votre partenaire industriel B2B au Maroc.</p><div class="contact-item"><i class="fas fa-envelope"></i><span>contact@cedratec.ma</span></div></div><div class="col-lg-4 mb-4"><h5>Navigation</h5><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="devis.html">Devis</a></div><div class="col-lg-4 mb-4"><h5>Espace Client</h5><a href="auth.html">Connexion</a><a href="commandes.html">Mes Commandes</a><a href="devis.html">Mes Devis</a></div></div></div>
+  <div class="cedratec-footer-bottom"><div class="container-fluid px-xl-5"><p>© 2026 <a href="index.html">CEDRATEC TRADING</a>. Tous droits réservés.</p></div></div>
+</div>
+<a href="#" class="btn btn-primary back-to-top" style="bottom: 95px; right: 28px; border-radius: 12px; transition: 0.5s;"><i class="fa fa-angle-double-up"></i></a>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cedratec.js"></script>
+<script>
+function renderCatSidebar() {
+  const nav = document.getElementById('cat-sidebar-nav');
+  if(!nav) return;
+  nav.innerHTML = CEDRATEC_CATEGORIES.map(c=>`<a href="catalogue.html?cat=${c.slug}" class="nav-item nav-link"><i class="fas ${c.icon} mr-2" style="color:var(--primary)"></i>${c.nom}</a>`).join('');
+}
+
+function loadOrders() {
+  const user = Auth.getUser();
+  if (!user) {
+    document.getElementById('not-logged').style.display = 'block';
+    document.getElementById('logged-content').style.display = 'none';
+    return;
+  }
+  document.getElementById('not-logged').style.display = 'none';
+  document.getElementById('logged-content').style.display = 'block';
+
+  if(user.role==='admin') {
+    document.getElementById('nav-admin').style.display='block';
+    document.getElementById('admin-drop-item').style.display='block';
+  }
+
+  const orders = user.role === 'admin'
+    ? Orders.getAll()
+    : Orders.getUserOrders(user.id);
+
+  // Stats
+  document.getElementById('total-orders').textContent = orders.length;
+  document.getElementById('pending-orders').textContent = orders.filter(o=>o.statut==='En attente').length;
+  document.getElementById('confirmed-orders').textContent = orders.filter(o=>o.statut==='Confirmé').length;
+  document.getElementById('delivered-orders').textContent = orders.filter(o=>o.statut==='Livré').length;
+
+  if (orders.length === 0) {
+    document.getElementById('orders-empty').style.display = 'block';
+    document.getElementById('orders-list').innerHTML = '';
+    return;
+  }
+  document.getElementById('orders-empty').style.display = 'none';
+
+  document.getElementById('orders-list').innerHTML = orders.slice().reverse().map(o => `
+    <div class="devis-card" style="margin-bottom:12px;cursor:pointer" onclick="showOrderDetail('${o.id}')">
+      <div class="d-flex justify-content-between align-items-center flex-wrap" style="gap:8px">
+        <div>
+          <div style="font-size:0.78rem;color:var(--steel)"><i class="fas fa-hashtag mr-1"></i>${o.id}</div>
+          <div style="font-weight:600;color:var(--navy);margin-top:4px">
+            <i class="fas fa-boxes mr-2" style="color:var(--primary)"></i>
+            ${o.items ? o.items.length + ' article(s)' : 'Commande'}
+          </div>
+          ${user.role==='admin' ? `<small style="color:var(--steel)"><i class="fas fa-user mr-1"></i>${o.userName} — ${o.userEmail}</small>` : ''}
+        </div>
+        <div class="text-right">
+          ${getStatusBadge(o.statut)}
+          <div style="font-size:0.82rem;color:var(--steel);margin-top:4px"><i class="fas fa-calendar mr-1"></i>${formatDate(o.createdAt)}</div>
+        </div>
+      </div>
+      ${o.items && o.items.length > 0 ? `
+        <div class="mt-3 d-flex flex-wrap" style="gap:8px">
+          ${o.items.slice(0,3).map(item=>`
+            <div style="display:flex;align-items:center;gap:6px;background:var(--gray-100);border-radius:8px;padding:6px 10px;font-size:0.8rem">
+              <img src="${getImagePath(item.categorie_id, item.image)}" onerror="this.src='img/product-1.jpg'" style="width:28px;height:28px;object-fit:contain;border-radius:4px">
+              <span style="color:var(--navy);font-weight:500">${item.nom.length>20?item.nom.slice(0,20)+'…':item.nom}</span>
+              <span style="color:var(--steel)">×${item.quantite}</span>
+            </div>`).join('')}
+          ${o.items.length > 3 ? `<div style="background:var(--gray-100);border-radius:8px;padding:6px 10px;font-size:0.8rem;color:var(--steel)">+${o.items.length-3} de plus</div>` : ''}
+        </div>` : ''}
+      <div class="mt-2 text-right">
+        <small style="color:var(--primary);font-size:0.8rem"><i class="fas fa-eye mr-1"></i>Cliquer pour voir les détails</small>
+      </div>
+    </div>`).join('');
+}
+
+function showOrderDetail(orderId) {
+  const orders = Orders.getAll();
+  const o = orders.find(x=>x.id===orderId);
+  if (!o) return;
+  const body = document.getElementById('order-modal-body');
+  body.innerHTML = `
+    <div class="p-2">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap:8px">
+        <div>
+          <div style="font-size:0.82rem;color:var(--steel)">Référence : <strong>${o.id}</strong></div>
+          <div style="font-size:0.82rem;color:var(--steel)">Date : ${formatDate(o.createdAt)}</div>
+          <div style="font-size:0.82rem;color:var(--steel)">Client : <strong>${o.userName}</strong> (${o.userEmail})</div>
+        </div>
+        <div>${getStatusBadge(o.statut)}</div>
+      </div>
+      <hr>
+      <h6 style="color:var(--navy);font-weight:700;margin-bottom:12px"><i class="fas fa-list mr-2" style="color:var(--primary)"></i>Articles Commandés</h6>
+      ${o.items && o.items.length > 0 ? o.items.map(item=>`
+        <div style="display:flex;align-items:center;gap:12px;padding:10px;border-radius:8px;background:var(--gray-100);margin-bottom:8px">
+          <img src="${getImagePath(item.categorie_id, item.image)}" onerror="this.src='img/product-1.jpg'" style="width:56px;height:56px;object-fit:contain;border-radius:8px;background:white;padding:4px">
+          <div style="flex:1">
+            <div style="font-weight:600;color:var(--navy)">${item.nom}</div>
+            <div style="font-size:0.82rem;color:var(--primary)">${item.prix}</div>
+          </div>
+          <div style="font-size:0.9rem;font-weight:600;color:var(--navy)">×${item.quantite}</div>
+        </div>`).join('') : '<p style="color:var(--steel)">Aucun article</p>'}
+    </div>`;
+  $('#orderModal').modal('show');
+}
+
+renderCatSidebar();
+loadOrders();
+</script>
+  <script src="js/chat-widget.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Contact — CEDRATEC B2B</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contactez CEDRATEC B2B — Votre partenaire industriel au Maroc. Demande de devis, assistance technique, informations commerciales.">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="css/style.min.css" rel="stylesheet">
+  <link href="css/cedratec.css" rel="stylesheet">
+  <link href="css/chat-widget.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="cedratec-topbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row py-1">
+      <div class="col-lg-6 d-none d-lg-flex align-items-center"><i class="fas fa-headset mr-2" style="color:#00bfff"></i><small>Service Commercial B2B — Disponible Lun–Ven 8h–18h</small></div>
+      <div class="col-lg-6 text-lg-right d-flex align-items-center justify-content-end" style="gap:8px">
+        <div id="nav-login"><a href="auth.html" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem"><i class="fas fa-user-circle mr-1"></i>Connexion</a></div>
+        <div id="nav-user" style="display:none">
+          <div class="btn-group">
+            <button class="btn btn-sm dropdown-toggle" style="background:rgba(255,255,255,0.12);color:white;border-radius:6px;font-size:0.78rem" data-toggle="dropdown"><i class="fas fa-user-circle mr-1"></i><span id="nav-user-name">Mon Compte</span></button>
+            <div class="dropdown-menu dropdown-menu-right">
+              <a class="dropdown-item" href="commandes.html"><i class="fas fa-box mr-2 text-primary"></i>Mes Commandes</a>
+              <a class="dropdown-item" href="devis.html"><i class="fas fa-file-invoice mr-2 text-primary"></i>Mes Devis</a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item text-danger" onclick="Auth.logout()"><i class="fas fa-sign-out-alt mr-2"></i>Déconnexion</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO BAR -->
+<div class="cedratec-logobar">
+  <div class="container-fluid px-xl-5">
+    <div class="row align-items-center py-2">
+      <div class="col-lg-4">
+        <a href="index.html" class="cedratec-logo">
+          <img src="img/cedratec-logo.png" alt="CEDRATEC" onerror="this.style.display='none'">
+          <div class="cedratec-logo-text">
+            <span class="logo-name">CEDRA<span>TEC</span></span>
+            <span class="logo-tagline">Trading B2B · Équipements Industriels</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <form class="cedratec-search-form" onsubmit="event.preventDefault();window.location.href='catalogue.html?search='+encodeURIComponent(this.querySelector('input').value)">
+          <div class="input-group"><input type="text" class="form-control" placeholder="Rechercher un produit..."><div class="input-group-append"><button class="btn-search" type="submit"><i class="fa fa-search"></i></button></div></div>
+        </form>
+      </div>
+      <div class="col-lg-4 d-none d-lg-block"><div class="cedratec-phone-box"><p>Service Commercial B2B</p><h5><i class="fas fa-phone-alt"></i>+212 5XX-XXXXXX</h5></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div class="cedratec-navbar">
+  <div class="container-fluid px-xl-5">
+    <div class="row">
+      <div class="col-lg-3 d-none d-lg-block">
+        <a class="cedratec-cat-btn btn d-flex align-items-center justify-content-between w-100" data-toggle="collapse" href="#navbar-vertical"><span><i class="fa fa-bars mr-2"></i>Catégories</span><i class="fa fa-angle-down"></i></a>
+        <nav class="collapse position-absolute cedratec-cat-sidebar navbar navbar-vertical navbar-light align-items-start p-0 bg-white" id="navbar-vertical" style="width:calc(100% - 30px);z-index:999"><div class="navbar-nav w-100" id="cat-sidebar-nav"></div></nav>
+      </div>
+      <div class="col-lg-9">
+        <nav class="navbar navbar-expand-lg navbar-dark py-0 px-0" style="background:transparent">
+          <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse"><span class="navbar-toggler-icon"></span></button>
+          <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+            <div class="navbar-nav mr-auto py-0">
+              <a href="index.html" class="nav-item nav-link">Accueil</a>
+              <a href="catalogue.html" class="nav-item nav-link">Catalogue</a>
+              <a href="devis.html" class="nav-item nav-link">Devis</a>
+              <a href="commandes.html" class="nav-item nav-link">Commandes</a>
+              <a href="contact.html" class="nav-item nav-link active">Contact</a>
+            </div>
+            <div class="navbar-nav ml-auto py-0 d-none d-lg-flex align-items-center" style="gap:6px">
+              <a href="devis.html" class="btn-devis-nav nav-link"><i class="fas fa-file-invoice-dollar mr-1"></i>Demander un Devis</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="cedratec-page-header">
+  <div class="container-fluid px-xl-5">
+    <h1><i class="fas fa-headset mr-2"></i>Contactez-Nous</h1>
+    <nav class="breadcrumb mt-2">
+      <a class="breadcrumb-item" href="index.html">Accueil</a>
+      <span class="breadcrumb-item active">Contact</span>
+    </nav>
+    <p class="mt-2" style="color:rgba(255,255,255,0.8);font-size:0.9rem">Notre équipe commerciale est disponible pour répondre à toutes vos questions</p>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container-fluid px-xl-5 py-5">
+  
+  <!-- Section Contact Info + Maps Horizontal -->
+  <div class="row mb-4">
+    <div class="col-lg-4 mb-3">
+      <!-- Info cards -->
+      <div style="background:var(--gradient-primary);border-radius:16px;padding:28px;color:white;height:100%">
+        <h5 style="color:white;font-weight:700;margin-bottom:20px"><i class="fas fa-building mr-2" style="color:#00bfff"></i>CEDRATEC TRADING</h5>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="contact-item" style="color:rgba(255,255,255,0.9)">
+            <i class="fas fa-map-marker-alt" style="color:#00bfff;margin-top:2px"></i>
+            <div>
+              <strong>Adresse</strong><br>
+              <span style="font-size:0.9rem;line-height:1.4">
+                Amal 3, rue 13 n° 32<br>
+                Sidi Bernoussi<br>
+                Casablanca - Maroc
+              </span>
+            </div>
+          </div>
+          <div class="contact-item" style="color:rgba(255,255,255,0.9)">
+            <i class="fas fa-phone-alt" style="color:#00bfff;margin-top:2px"></i>
+            <div><strong>Téléphone</strong><br>+212 6 15 47 54 08</div>
+          </div>
+          <div class="contact-item" style="color:rgba(255,255,255,0.9)">
+            <i class="fas fa-envelope" style="color:#00bfff;margin-top:2px"></i>
+            <div><strong>Email</strong><br>cedratectrading@outlook.com</div>
+          </div>
+          <div class="contact-item" style="color:rgba(255,255,255,0.9)">
+            <i class="fas fa-clock" style="color:#00bfff;margin-top:2px"></i>
+            <div><strong>Horaires</strong><br>Lundi - Vendredi : 8h00 - 18h00<br>Samedi : 9h00 - 13h00</div>
+          </div>
+        </div>
+        <div class="mt-4 d-flex" style="gap:10px">
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/cedratec/" class="social-btn"target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/212615475408" class="social-btn" target="_blank"><i class="fab fa-whatsapp" style="font-size:1rem"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-8 mb-3">
+      <!-- Google Maps Horizontal -->
+      <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow-sm);height:100%;display:flex;flex-direction:column">
+        <h6 style="color:var(--navy);font-weight:700;margin-bottom:16px"><i class="fas fa-map-marked-alt mr-2" style="color:var(--primary)"></i>Notre Localisation</h6>
+        <div style="border-radius:12px;overflow:hidden;flex:1;min-height:400px;background:#f8f9fa;position:relative">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.456789012!2d-7.589012345!3d33.678901234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7b5c8f9e8f7d6c%3A0x1234567890abcdef!2sSidi+Bernoussi%2C+Casablanca!5e0!3m2!1sfr!2sma!4v1234567890"
+            width="100%" 
+            height="100%" 
+            style="border:0" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+        <div class="mt-3">
+          <a href="https://www.google.com/maps/search/?api=1&query=Amal+3,+rue+13+n°+32,+Sidi+Bernoussi+Casablanca+Maroc" 
+             target="_blank" 
+             class="btn btn-outline-primary btn-sm" 
+             style="border-radius:6px;font-size:0.85rem">
+            <i class="fas fa-external-link-alt mr-1"></i>Ouvrir dans Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Form + Actions -->
+  <div class="row">
+    <!-- Contact Form -->
+    <div class="col-lg-8">
+      <div class="devis-form-card">
+        <h5 style="color:var(--navy);font-weight:700;margin-bottom:24px"><i class="fas fa-envelope mr-2" style="color:var(--primary)"></i>Envoyez-nous un Message</h5>
+
+        <div id="contact-success" style="display:none;background:rgba(40,167,69,0.1);border:1px solid rgba(40,167,69,0.3);border-radius:10px;padding:16px;margin-bottom:20px;text-align:center">
+          <i class="fas fa-check-circle fa-2x mb-2" style="color:var(--success)"></i>
+          <p style="color:var(--success);font-weight:600;margin:0">Message envoyé ! Nous vous répondrons sous 24h.</p>
+        </div>
+
+        <form id="contact-form">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Nom complet *</label>
+              <input type="text" class="form-control cedratec-input" id="c-nom" placeholder="Votre nom" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-control cedratec-input" id="c-email" placeholder="votre@email.ma" required>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Téléphone</label>
+              <input type="tel" class="form-control cedratec-input" id="c-tel" placeholder="+212 6XX-XXXXXX">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Société</label>
+              <input type="text" class="form-control cedratec-input" id="c-societe" placeholder="Votre entreprise">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Sujet *</label>
+              <select class="form-control cedratec-input" id="c-sujet" required>
+                <option value="">Sélectionner un sujet...</option>
+                <option>Demande de devis</option>
+                <option>Information produit</option>
+                <option>Assistance technique</option>
+                <option>Partenariat commercial</option>
+                <option>Réclamation</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Message *</label>
+              <textarea class="form-control cedratec-input" id="c-message" rows="3" placeholder="Décrivez votre demande en détail..." required></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" style="padding:14px;border-radius:10px;font-weight:700;font-size:0.95rem">
+            <i class="fas fa-paper-plane mr-2"></i>Envoyer le Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="col-lg-4">
+      <div style="background:white;border-radius:16px;padding:24px;box-shadow:var(--shadow-sm);height:100%">
+        <h6 style="color:var(--navy);font-weight:700;margin-bottom:16px"><i class="fas fa-bolt mr-2" style="color:var(--primary)"></i>Actions Rapides</h6>
+        <a href="devis.html" class="cedratec-feature text-decoration-none mb-3">
+          <div class="feat-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+          <div><h6>Demander un Devis</h6><span>Réponse sous 24h</span></div>
+        </a>
+        <a href="catalogue.html" class="cedratec-feature text-decoration-none mb-3">
+          <div class="feat-icon"><i class="fas fa-store"></i></div>
+          <div><h6>Explorer le Catalogue</h6><span>130+ produits industriels</span></div>
+        </a>
+        <a href="auth.html?tab=register" class="cedratec-feature text-decoration-none">
+          <div class="feat-icon"><i class="fas fa-user-plus"></i></div>
+          <div><h6>Créer un Compte Client</h6><span>Accès complet B2B</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="cedratec-footer">
+  <div class="container-fluid px-xl-5">
+    <div class="row pt-2 pb-3">
+      <div class="col-lg-4 mb-4"><h5>CEDRATEC TRADING</h5><p style="font-size:0.86rem">Votre partenaire industriel B2B au Maroc. Équipements certifiés, livraison nationale, devis personnalisés.</p><div class="contact-item"><i class="fas fa-envelope"></i><span>contact@cedratec.ma</span></div><div class="contact-item"><i class="fas fa-phone-alt"></i><span>+212 5XX-XXXXXX</span></div></div>
+      <div class="col-lg-2 col-md-4 mb-4"><h5>Navigation</h5><a href="index.html">Accueil</a><a href="catalogue.html">Catalogue</a><a href="devis.html">Devis</a><a href="contact.html">Contact</a></div>
+      <div class="col-lg-3 col-md-4 mb-4"><h5>Catégories</h5><a href="catalogue.html?cat=capteurs_industriels">Capteurs Industriels</a><a href="catalogue.html?cat=pompes_filtres">Pompes & Filtres</a><a href="catalogue.html?cat=pneumatique">Pneumatique</a><a href="catalogue.html?cat=balance">Balances</a></div>
+      <div class="col-lg-3 col-md-4 mb-4"><h5>Espace Client</h5><a href="auth.html">Connexion</a><a href="commandes.html">Mes Commandes</a><a href="devis.html">Mes Devis</a></div>
+    </div>
+  </div>
+  <div class="cedratec-footer-bottom"><div class="container-fluid px-xl-5"><p>© 2026 <a href="index.html">CEDRATEC TRADING</a>. Tous droits réservés.</p></div></div>
+</div>
+
+<a href="#" class="btn btn-primary back-to-top" style="bottom: 95px; right: 28px; border-radius: 12px; transition: 0.5s;"><i class="fa fa-angle-double-up"></i></a>
+
+<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/cedratec.js"></script>
+<script>
+function renderCatSidebar() {
+  const nav = document.getElementById('cat-sidebar-nav');
+  if(!nav) return;
+  nav.innerHTML = CEDRATEC_CATEGORIES.map(c=>`<a href="catalogue.html?cat=${c.slug}" class="nav-item nav-link"><i class="fas ${c.icon} mr-2" style="color:var(--primary)"></i>${c.nom}</a>`).join('');
+}
+
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button[type=submit]');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Envoi en cours...';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('contact-success').style.display = 'block';
+    this.reset();
+    btn.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Envoyer le Message';
+    btn.disabled = false;
+    document.getElementById('contact-success').scrollIntoView({ behavior: 'smooth' });
+  }, 800);
+});
+
+// Pre-fill if logged in
+const user = Auth.getUser();
+if (user) {
+  document.getElementById('c-nom').value = user.nom;
+  document.getElementById('c-email').value = user.email;
+}
+
+renderCatSidebar();
+</script>
+  <script src="js/chat-widget.js"></script>
+</body>
+</html>
